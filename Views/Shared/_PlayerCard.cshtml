@@ -1,0 +1,289 @@
+﻿@model DevQuest.Models.Developer
+
+@{
+    var currentLevelXP = Model.XP % 100;
+    var xpProgress = Math.Min(currentLevelXP, 100);
+    var nextLevelXP = 100;
+}
+
+<div class="player-card">
+
+    <!--=========================================
+        HEADER
+    =========================================-->
+
+    <div class="player-header">
+
+        <!--=====================================
+            LEFT SIDE
+        ======================================-->
+
+        <div class="player-header-left">
+
+            <img src="~/images/default-avatar.png"
+                 asp-append-version="true"
+                 alt="@Model.Name"
+                 class="player-avatar" />
+
+            <div class="player-info">
+
+                <div class="player-name">
+
+                    <h2>@Model.Name</h2>
+
+                    <span class="player-badge @Model.RankTitle.ToLower()">
+
+                        <i class="bi bi-stars"></i>
+
+                        @Model.RankTitle
+
+                    </span>
+
+                </div>
+
+                <div class="player-username">
+
+                    <i class="bi bi-at"></i>
+
+                    @Model.Username
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!--=====================================
+            RIGHT SIDE
+        ======================================-->
+
+        <div class="player-header-right">
+
+            @if (Model.GitHubConnected)
+            {
+                <div class="github-status connected">
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    GitHub Connected
+
+                </div>
+            }
+            else
+            {
+                <div class="github-status disconnected">
+
+                    <i class="bi bi-x-circle-fill"></i>
+
+                    GitHub Not Connected
+
+                </div>
+            }
+
+            <div class="github-actions">
+
+                @if (Model.GitHubConnected)
+                {
+                    <form asp-controller="GitHub"
+                          asp-action="Sync"
+                          method="post">
+
+                        <button class="btn btn-primary"
+                                type="submit">
+
+                            <i class="bi bi-arrow-repeat"></i>
+
+                            Sync GitHub
+
+                        </button>
+
+                    </form>
+
+                    <form asp-controller="GitHub"
+                          asp-action="Disconnect"
+                          method="post">
+
+                        <button class="btn btn-outline-danger"
+                                type="submit">
+
+                            <i class="bi bi-plug"></i>
+
+                            Disconnect
+
+                        </button>
+
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="GitHub"
+                       asp-action="Connect"
+                       class="btn btn-primary">
+
+                        <i class="bi bi-github"></i>
+
+                        Connect GitHub
+
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="player-divider"></div>
+
+    <div class="player-content">
+        <!--=========================================
+            PLAYER STATS
+        =========================================-->
+
+        <div class="player-stats">
+
+            <!-- LEVEL -->
+
+            <div class="player-stat level">
+
+                <div class="player-stat-icon">
+
+                    <i class="bi bi-stars"></i>
+
+                </div>
+
+                <div class="player-stat-content">
+
+                    <small>Level</small>
+
+                    <h3>@Model.Level</h3>
+
+                    <span>Current Level</span>
+
+                </div>
+
+            </div>
+
+            <!-- RANK -->
+
+            <div class="player-stat rank">
+
+                <div class="player-stat-icon">
+
+                    <i class="bi bi-trophy-fill"></i>
+
+                </div>
+
+                <div class="player-stat-content">
+
+                    <small>Rank</small>
+
+                    <h3>@Model.RankTitle</h3>
+
+                    <span>Developer Rank</span>
+
+                </div>
+
+            </div>
+
+            <!-- XP -->
+
+            <div class="player-stat xp">
+
+                <div class="player-stat-icon">
+
+                    <i class="bi bi-lightning-charge-fill"></i>
+
+                </div>
+
+                <div class="player-stat-content">
+
+                    <small>Total XP</small>
+
+                    <h3>@Model.XP</h3>
+
+                    <span>Experience Earned</span>
+
+                </div>
+
+            </div>
+
+            <!-- STREAK -->
+
+            <div class="player-stat streak">
+
+                <div class="player-stat-icon">
+
+                    <i class="bi bi-fire"></i>
+
+                </div>
+
+                <div class="player-stat-content">
+
+                    <small>Streak</small>
+
+                    <h3>@Model.Streak</h3>
+
+                    <span>Days Active</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="player-divider"></div>
+
+        <!--=========================================
+            XP PROGRESS
+        =========================================-->
+
+        <div class="player-xp">
+
+            <div class="player-xp-header">
+
+                <div class="player-xp-title">
+
+                    <strong>Experience Progress</strong>
+
+                    <span>Progress towards the next level</span>
+
+                </div>
+
+                <div class="player-xp-value">
+
+                    @currentLevelXP / @nextLevelXP XP
+
+                </div>
+
+            </div>
+
+            <div class="player-xp-bar">
+
+                <div class="player-xp-fill"
+                     style="width:@xpProgress%;">
+                </div>
+
+            </div>
+
+            <div class="player-xp-footer">
+
+                <span>
+
+                    <strong>@xpProgress%</strong> Complete
+
+                </span>
+
+                <span>
+
+                    @(nextLevelXP - currentLevelXP) XP Remaining
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

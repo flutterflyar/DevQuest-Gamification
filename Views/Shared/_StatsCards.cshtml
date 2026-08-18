@@ -1,0 +1,224 @@
+﻿@model DevQuest.ViewModels.DashboardViewModel
+<div class="row g-4 mb-4">
+
+    <!-- XP -->
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <small class="text-muted">
+                            Total XP
+                        </small>
+
+                        <h2 class="fw-bold text-primary mb-0">
+                            @Model.TotalXP
+                        </h2>
+
+                    </div>
+
+                    <i class="bi bi-lightning-charge-fill text-warning fs-1"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- LEVEL -->
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <small class="text-muted">
+                            Level
+                        </small>
+
+                        <h2 class="fw-bold text-success mb-0">
+                            @Model.Level
+                        </h2>
+
+                    </div>
+
+                    <i class="bi bi-trophy-fill text-success fs-1"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- REPOSITORIES -->
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <small class="text-muted">
+                            Repositories
+                        </small>
+
+                        <h2 class="fw-bold mb-0">
+                            @Model.RepositoryCount
+                        </h2>
+
+                    </div>
+
+                    <i class="bi bi-folder2-open text-primary fs-1"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- COMMITS -->
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <small class="text-muted">
+                            Commits
+                        </small>
+
+                        <h2 class="fw-bold mb-0">
+                            @Model.CommitCount
+                        </h2>
+
+                    </div>
+
+                    <i class="bi bi-git text-danger fs-1"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row g-4">
+
+    <!-- ISSUES -->
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body text-center">
+
+                <small class="text-muted">
+                    Issues
+                </small>
+
+                <h3 class="fw-bold mt-2">
+                    @Model.IssueCount
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PULL REQUESTS -->
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body text-center">
+
+                <small class="text-muted">
+                    Pull Requests
+                </small>
+
+                <h3 class="fw-bold mt-2">
+                    @Model.PullRequestCount
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RELEASES -->
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body text-center">
+
+                <small class="text-muted">
+                    Releases
+                </small>
+
+                <h3 class="fw-bold mt-2">
+                    @Model.ReleaseCount
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BRANCHES -->
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body text-center">
+
+                <small class="text-muted">
+                    Branches
+                </small>
+
+                <h3 class="fw-bold mt-2">
+                    @Model.BranchCount
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

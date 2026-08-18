@@ -1,0 +1,266 @@
+﻿@model DevQuest.ViewModels.SettingsViewModel
+
+@{
+    ViewData["Title"] = "Settings";
+}
+
+<div class="container py-4">
+
+    <h2 class="mb-4">
+        ⚙ Player Settings
+    </h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <form asp-action="Settings" method="post">
+
+        <input asp-for="DeveloperId" type="hidden" />
+
+        <div class="card shadow border-0 mb-4">
+
+            <div class="card-header bg-dark text-white">
+                Account
+            </div>
+
+            <div class="card-body">
+
+                <div class="mb-3">
+
+                    <label asp-for="Email" class="form-label">
+                    </label>
+
+                    <input asp-for="Email"
+                           class="form-control"
+                           readonly />
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Developer ID
+                    </label>
+
+                    <input asp-for="DeveloperId"
+                           class="form-control"
+                           readonly />
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Account Created
+                    </label>
+
+                    <input class="form-control"
+                           value="@Model.CreatedAt.ToString("dd MMM yyyy HH:mm")"
+                           readonly />
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- GitHub -->
+
+        <div class="card shadow border-0 mb-4">
+
+            <div class="card-header bg-primary text-white">
+                GitHub Integration
+            </div>
+
+            <div class="card-body">
+
+                <div class="form-check form-switch mb-3">
+
+                    <input asp-for="GitHubConnected"
+                           class="form-check-input" />
+
+                    <label asp-for="GitHubConnected"
+                           class="form-check-label">
+
+                        Enable GitHub Sync
+
+                    </label>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="GitHubUsername"
+                           class="form-label">
+                    </label>
+
+                    <input asp-for="GitHubUsername"
+                           class="form-control"
+                           placeholder="octocat" />
+
+                    <span asp-validation-for="GitHubUsername"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Notifications -->
+
+        <div class="card shadow border-0 mb-4">
+
+            <div class="card-header bg-success text-white">
+                Notifications
+            </div>
+
+            <div class="card-body">
+
+                <div class="form-check form-switch">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           checked />
+
+                    <label class="form-check-label">
+                        Quest Notifications
+                    </label>
+
+                </div>
+
+                <div class="form-check form-switch">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           checked />
+
+                    <label class="form-check-label">
+                        Achievement Notifications
+                    </label>
+
+                </div>
+
+                <div class="form-check form-switch">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           checked />
+
+                    <label class="form-check-label">
+                        Daily Login Reward Reminder
+                    </label>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Game Preferences -->
+
+        <div class="card shadow border-0 mb-4">
+
+            <div class="card-header bg-warning">
+                Game Preferences
+            </div>
+
+            <div class="card-body">
+
+                <div class="form-check form-switch mb-3">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           checked />
+
+                    <label class="form-check-label">
+                        Enable XP Animations
+                    </label>
+
+                </div>
+
+                <div class="form-check form-switch mb-3">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           checked />
+
+                    <label class="form-check-label">
+                        Enable Achievement Popups
+                    </label>
+
+                </div>
+
+                <div class="form-check form-switch">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           checked />
+
+                    <label class="form-check-label">
+                        Dark Mode
+                    </label>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Danger Zone -->
+
+        <div class="card shadow border-danger">
+
+            <div class="card-header bg-danger text-white">
+                Danger Zone
+            </div>
+
+            <div class="card-body">
+
+                <p>
+                    Logging out will end your current session.
+                </p>
+
+                <a asp-controller="Account"
+                   asp-action="Logout"
+                   class="btn btn-danger">
+
+                    Logout
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="mt-4">
+
+            <button type="submit"
+                    class="btn btn-success">
+
+                Save Settings
+
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+
+                Cancel
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

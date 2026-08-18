@@ -1,0 +1,671 @@
+﻿@model DevQuest.ViewModels.CodingChallengeBrowserViewModel
+
+@{
+    ViewData["Title"] = "Challenge Browser";
+}
+
+<div class="container-fluid py-4">
+
+    <!-- ============================================== -->
+    <!-- PAGE HEADER -->
+    <!-- ============================================== -->
+
+    <div class="row align-items-center mb-4">
+
+        <div class="col-lg-8">
+
+            <h1 class="display-6 fw-bold">
+
+                🎮 Challenge Browser
+
+            </h1>
+
+            <p class="text-muted mb-0">
+
+                Complete coding quests, earn XP, collect coins,
+                unlock achievements and become the ultimate developer.
+
+            </p>
+
+        </div>
+
+        <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+
+            <span class="badge bg-primary fs-6 p-2">
+
+                Level @Model.Level
+
+            </span>
+
+            <span class="badge bg-warning text-dark fs-6 p-2 ms-2">
+
+                ⭐ @Model.XP XP
+
+            </span>
+
+            <span class="badge bg-success fs-6 p-2 ms-2">
+
+                🪙 @Model.Coins
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- FEATURED CHALLENGE -->
+    <!-- ============================================== -->
+    @if (Model.FeaturedChallenge != null)
+    {
+        <div class="card border-0 shadow-lg mb-4">
+
+            <div class="card-body p-4">
+
+                <div class="row align-items-center">
+
+                    <div class="col-lg-9">
+
+                        <span class="badge bg-danger mb-3">
+
+                            🔥 Featured Challenge
+
+                        </span>
+
+                        <h2 class="fw-bold">
+
+                            @Model.FeaturedChallenge.Title
+
+                        </h2>
+
+                        <p class="text-muted">
+
+                            @Model.FeaturedChallenge.Description
+
+                        </p>
+
+                        <div class="d-flex gap-3">
+
+                            <span class="badge bg-warning text-dark">
+
+                                ⭐ @Model.FeaturedChallenge.XPReward XP
+
+                            </span>
+
+                            <span class="badge bg-success">
+
+                                🪙 @Model.FeaturedChallenge.CoinReward Coins
+
+                            </span>
+
+                            <span class="badge bg-dark">
+
+                                @Model.FeaturedChallenge.Difficulty
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-3 text-lg-end mt-3 mt-lg-0">
+
+                        <a asp-controller="Challenge"
+                           asp-action="Open"
+                           asp-route-id="@Model.FeaturedChallenge.Id"
+                           class="btn btn-lg btn-primary">
+
+                            ▶ Start Challenge
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+    <!-- ============================================== -->
+    <!-- DAILY CHALLENGE -->
+    <!-- ============================================== -->
+    @if (Model.DailyChallenge != null)
+    {
+        <div class="alert alert-warning shadow-sm mb-4">
+
+            <strong>
+
+                ⭐ Daily Challenge
+
+            </strong>
+
+            <span class="ms-2">
+
+                @Model.DailyChallenge.Title
+
+            </span>
+
+        </div>
+    }
+    <!-- ============================================== -->
+    <!-- PLAYER STATISTICS -->
+    <!-- ============================================== -->
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-xl-3 col-md-6">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body text-center">
+
+                    <div class="display-6 mb-2">
+
+                        📚
+
+                    </div>
+
+                    <h2 class="fw-bold">
+
+                        @Model.TotalChallenges
+
+                    </h2>
+
+                    <div class="text-muted">
+
+                        Total Challenges
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body text-center">
+
+                    <div class="display-6 text-success mb-2">
+
+                        ✔
+
+                    </div>
+
+                    <h2 class="fw-bold text-success">
+
+                        @Model.CompletedChallenges
+
+                    </h2>
+
+                    <div class="text-muted">
+
+                        Completed
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body text-center">
+
+                    <div class="display-6 text-primary mb-2">
+
+                        🚀
+
+                    </div>
+
+                    <h2 class="fw-bold text-primary">
+
+                        @Model.AvailableChallenges
+
+                    </h2>
+
+                    <div class="text-muted">
+
+                        Available
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body text-center">
+
+                    <div class="display-6 text-danger mb-2">
+
+                        🔒
+
+                    </div>
+
+                    <h2 class="fw-bold text-danger">
+
+                        @Model.LockedChallenges
+
+                    </h2>
+
+                    <div class="text-muted">
+
+                        Locked
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- PROGRESS -->
+    <!-- ============================================== -->
+
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between mb-2">
+
+                <strong>
+
+                    Overall Progress
+
+                </strong>
+
+                <strong>
+
+                    @Model.CompletionPercentage.ToString("0")%
+
+                </strong>
+
+            </div>
+
+            <div class="progress"
+                 style="height:20px;">
+
+                <div class="progress-bar
+                    progress-bar-striped
+                    progress-bar-animated
+                    bg-success"
+                     style="width:@Model.CompletionPercentage%">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- SEARCH & FILTER -->
+    <!-- ============================================== -->
+
+    <div class="card border-0 shadow-sm mb-5">
+
+        <div class="card-body">
+
+            <div class="row g-3 align-items-end">
+
+                <div class="col-lg-6">
+
+                    <label class="form-label">
+
+                        Search Challenge
+
+                    </label>
+
+                    <form asp-action="Search"
+                          method="get">
+
+                        <div class="input-group">
+
+                            <input type="text"
+                                   name="keyword"
+                                   class="form-control"
+                                   placeholder="Search by title or description..." />
+
+                            <button class="btn btn-primary">
+
+                                <i class="bi bi-search"></i>
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="col-lg-3">
+
+                    <label class="form-label">
+
+                        Difficulty
+
+                    </label>
+
+                    <select class="form-select"
+                            onchange="location=this.value">
+
+                        <option value="@Url.Action("Difficulty","Challenge",new{difficulty="All"})">
+
+                            All
+
+                        </option>
+
+                        <option value="@Url.Action("Difficulty","Challenge",new{difficulty="Easy"})">
+
+                            Easy
+
+                        </option>
+
+                        <option value="@Url.Action("Difficulty","Challenge",new{difficulty="Medium"})">
+
+                            Medium
+
+                        </option>
+
+                        <option value="@Url.Action("Difficulty","Challenge",new{difficulty="Hard"})">
+
+                            Hard
+
+                        </option>
+
+                        <option value="@Url.Action("Difficulty","Challenge",new{difficulty="Boss"})">
+
+                            Boss
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-lg-3">
+
+                    <a asp-action="ContinueLearning"
+                       class="btn btn-success w-100">
+
+                        ▶ Continue Learning
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- CHALLENGE GRID -->
+    <!-- ============================================== -->
+
+    <div class="row g-4">
+        @foreach (CodingChallenge challenge in Model.Challenges)
+        {
+            string difficultyClass =
+                challenge.Difficulty switch
+                {
+                    "Easy" => "bg-success",
+
+                    "Medium" => "bg-warning text-dark",
+
+                    "Hard" => "bg-danger",
+
+                    "Boss" => "bg-dark",
+
+                    _ => "bg-secondary"
+                };
+
+            <div class="col-xl-4 col-lg-6">
+
+                <div class="card border-0 shadow h-100">
+
+                    <div class="card-body d-flex flex-column">
+
+                        <!-- ============================== -->
+                        <!-- HEADER -->
+                        <!-- ============================== -->
+
+                        <div class="d-flex justify-content-between
+                            align-items-start">
+
+                            <div>
+
+                                <span class="badge @difficultyClass mb-2">
+
+                                    @challenge.Difficulty
+
+                                </span>
+
+                                <h5 class="fw-bold mb-1">
+
+                                    @challenge.Title
+
+                                </h5>
+
+                            </div>
+
+                            @if (challenge.IsCompleted)
+                            {
+                                <span class="badge bg-success">
+
+                                    ✔ Completed
+
+                                </span>
+                            }
+                            else if (challenge.IsLocked)
+                            {
+                                <span class="badge bg-secondary">
+
+                                    🔒 Locked
+
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-primary">
+
+                                    Available
+
+                                </span>
+                            }
+
+                        </div>
+
+                        <!-- ============================== -->
+                        <!-- DESCRIPTION -->
+                        <!-- ============================== -->
+
+                        <p class="text-muted mt-3 mb-4">
+
+                            @challenge.Description
+
+                        </p>
+
+                        <!-- ============================== -->
+                        <!-- TAGS -->
+                        <!-- ============================== -->
+                        @if (challenge.Tags.Any())
+                        {
+                            <div class="mb-3">
+
+                                @foreach (string tag in challenge.Tags)
+                                {
+                                    <span class="badge
+                                        bg-light
+                                        text-dark
+                                        border
+                                        me-1
+                                        mb-1">
+
+                                        @tag
+
+                                    </span>
+                                }
+
+                            </div>
+                        }
+
+                        <!-- ============================== -->
+                        <!-- INFO -->
+                        <!-- ============================== -->
+
+                        <div class="row text-center mb-4">
+
+                            <div class="col-4">
+
+                                <small class="text-muted">
+
+                                    Level
+
+                                </small>
+
+                                <div class="fw-bold">
+
+                                    @challenge.RequiredLevel
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-4">
+
+                                <small class="text-muted">
+
+                                    XP
+
+                                </small>
+
+                                <div class="fw-bold text-warning">
+
+                                    ⭐ @challenge.XPReward
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-4">
+
+                                <small class="text-muted">
+
+                                    Coins
+
+                                </small>
+
+                                <div class="fw-bold text-success">
+
+                                    🪙 @challenge.CoinReward
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ============================== -->
+                        <!-- BUTTON -->
+                        <!-- ============================== -->
+
+                        <div class="mt-auto">
+
+                            @if (!challenge.IsLocked)
+                            {
+                                <a asp-controller="Challenge"
+                                   asp-action="Open"
+                                   asp-route-id="@challenge.Id"
+                                   class="btn btn-primary w-100">
+
+                                    <i class="bi bi-play-fill"></i>
+
+                                    Start Challenge
+
+                                </a>
+                            }
+                            else
+                            {
+                                <button class="btn btn-secondary
+                                    w-100"
+                                        disabled>
+
+                                    <i class="bi bi-lock-fill"></i>
+
+                                    Locked
+
+                                </button>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- EMPTY STATE -->
+    <!-- ============================================== -->
+    @if (!Model.Challenges.Any())
+    {
+        <div class="card border-0 shadow-sm mt-4">
+
+            <div class="card-body text-center p-5">
+
+                <h2>
+
+                    😔
+
+                </h2>
+
+                <h4>
+
+                    No Challenges Found
+
+                </h4>
+
+                <p class="text-muted">
+
+                    Try changing the search or filter.
+
+                </p>
+
+                <a asp-action="Index"
+                   class="btn btn-primary">
+
+                    Show All Challenges
+
+                </a>
+
+            </div>
+
+        </div>
+    }
+
+</div>

@@ -1,0 +1,864 @@
+﻿/*=========================================================
+    DEVQUEST PLAYER CARD
+    Dashboard Edition
+=========================================================*/
+
+.player-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient( 180deg, #1C2128 0%, #161B22 100% );
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.35);
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+
+
+    /*=========================================================
+    Hover
+=========================================================*/
+
+    .player-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(88,166,255,.35);
+        box-shadow: 0 24px 60px rgba(0,0,0,.45), 0 0 35px rgba(88,166,255,.10);
+    }
+
+
+    /*=========================================================
+    Top Glow
+=========================================================*/
+
+    .player-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient( circle at top right, rgba(88,166,255,.08), transparent 35% );
+    }
+
+
+/*=========================================================
+    HEADER
+=========================================================*/
+
+.player-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+    padding: 30px;
+}
+
+
+/*=========================================================
+    LEFT SIDE
+=========================================================*/
+
+.player-header-left {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex: 1;
+}
+
+
+/*=========================================================
+    AVATAR
+=========================================================*/
+
+.player-avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--surface);
+    border: 4px solid var(--primary);
+    box-shadow: 0 0 0 8px rgba(88,166,255,.08), 0 0 28px rgba(88,166,255,.20);
+    transition: .35s;
+}
+
+    .player-avatar:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 10px rgba(88,166,255,.12), 0 0 45px rgba(88,166,255,.35);
+    }
+
+
+/*=========================================================
+    DEVELOPER INFO
+=========================================================*/
+
+.player-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+/*=========================================================
+    NAME
+=========================================================*/
+
+.player-name {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 8px;
+}
+
+    .player-name h2 {
+        margin: 0;
+        color: var(--text);
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: .2px;
+    }
+
+
+/*=========================================================
+    USERNAME
+=========================================================*/
+
+.player-username {
+    color: var(--muted);
+    font-size: .95rem;
+    font-weight: 500;
+}
+
+    .player-username i {
+        margin-right: 6px;
+    }
+
+
+/*=========================================================
+    BADGES
+=========================================================*/
+
+.player-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: .80rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+}
+
+    .player-badge.beginner {
+        background: rgba(63,185,80,.18);
+        color: var(--success);
+    }
+
+    .player-badge.intermediate {
+        background: rgba(88,166,255,.18);
+        color: var(--primary);
+    }
+
+    .player-badge.advanced {
+        background: rgba(163,113,247,.18);
+        color: var(--secondary);
+    }
+
+    .player-badge.legend {
+        background: rgba(255,211,61,.18);
+        color: var(--warning);
+    }
+
+
+/*=========================================================
+    RIGHT SIDE
+=========================================================*/
+
+.player-header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 18px;
+}
+
+
+/*=========================================================
+    GITHUB STATUS
+=========================================================*/
+
+.github-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+    .github-status.connected {
+        background: rgba(63,185,80,.18);
+        color: var(--success);
+    }
+
+    .github-status.disconnected {
+        background: rgba(248,81,73,.18);
+        color: var(--danger);
+    }
+
+
+/*=========================================================
+    GITHUB BUTTONS
+=========================================================*/
+
+.github-actions {
+    display: flex;
+    gap: 12px;
+}
+
+    .github-actions .btn {
+        min-width: 150px;
+        font-weight: 600;
+        border-radius: 14px;
+    }
+
+
+/*=========================================================
+    DIVIDER
+=========================================================*/
+
+.player-divider {
+    height: 1px;
+    background: linear-gradient( 90deg, transparent, rgba(255,255,255,.08), transparent );
+}
+
+
+/*=========================================================
+    TYPOGRAPHY
+=========================================================*/
+.player-card h1,
+.player-card h2,
+.player-card h3,
+.player-card h4,
+.player-card h5,
+.player-card h6 {
+    color: #F0F6FC !important;
+}
+
+.player-card span,
+.player-card p,
+.player-card small {
+    color: #C9D1D9 !important;
+}
+
+.player-stat-content h3 {
+    color: #F8FAFC !important;
+}
+
+.player-stat-content small,
+.player-stat-content span {
+    color: #8B949E !important;
+}
+/*=========================================================
+    PLAYER CONTENT
+=========================================================*/
+
+.player-content {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/*=========================================================
+    PLAYER STATS
+=========================================================*/
+
+.player-stats {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(170px,1fr));
+    gap: 22px;
+    padding: 30px;
+}
+
+
+/*=========================================================
+    STAT CARD
+=========================================================*/
+
+.player-stat {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px;
+    border-radius: 20px;
+    background: linear-gradient( 180deg, rgba(255,255,255,.03), rgba(255,255,255,.015) );
+    border: 1px solid var(--border);
+    transition: transform .35s ease, border-color .35s ease, background .35s ease, box-shadow .35s ease;
+}
+
+
+    /*=========================================================
+    CARD SHINE
+=========================================================*/
+
+    .player-stat::before {
+        content: "";
+        position: absolute;
+        left: -120%;
+        top: 0;
+        width: 60%;
+        height: 100%;
+        background: linear-gradient( 90deg, transparent, rgba(255,255,255,.08), transparent );
+        transition: .7s;
+    }
+
+    .player-stat:hover::before {
+        left: 140%;
+    }
+
+
+    /*=========================================================
+    CARD HOVER
+=========================================================*/
+
+    .player-stat:hover {
+        transform: translateY(-6px);
+        background: linear-gradient( 180deg, rgba(88,166,255,.08), rgba(88,166,255,.03) );
+        border-color: var(--primary);
+        box-shadow: 0 18px 35px rgba(0,0,0,.28);
+    }
+
+
+/*=========================================================
+    STAT ICON
+=========================================================*/
+
+.player-stat-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    font-size: 1.6rem;
+    color: #fff;
+    background: linear-gradient( 135deg, var(--primary), var(--secondary) );
+    box-shadow: 0 8px 18px rgba(88,166,255,.25);
+}
+
+
+/*=========================================================
+    LEVEL
+=========================================================*/
+
+.player-stat.level .player-stat-icon {
+    background: linear-gradient( 135deg, #3B82F6, #2563EB );
+    box-shadow: 0 10px 25px rgba(59,130,246,.35);
+}
+
+.player-stat.level {
+    border-top: 3px solid #3B82F6;
+}
+
+
+/*=========================================================
+    RANK
+=========================================================*/
+
+.player-stat.rank .player-stat-icon {
+    background: linear-gradient( 135deg, #A855F7, #7E22CE );
+    box-shadow: 0 10px 25px rgba(168,85,247,.35);
+}
+
+.player-stat.rank {
+    border-top: 3px solid #A855F7;
+}
+
+
+/*=========================================================
+    XP
+=========================================================*/
+
+.player-stat.xp .player-stat-icon {
+    background: linear-gradient( 135deg, #10B981, #059669 );
+    box-shadow: 0 10px 25px rgba(16,185,129,.35);
+}
+
+.player-stat.xp {
+    border-top: 3px solid #10B981;
+}
+
+
+/*=========================================================
+    STREAK
+=========================================================*/
+
+.player-stat.streak .player-stat-icon {
+    background: linear-gradient( 135deg, #F97316, #EA580C );
+    box-shadow: 0 10px 25px rgba(249,115,22,.35);
+}
+
+.player-stat.streak {
+    border-top: 3px solid #F97316;
+}
+
+/*=========================================================
+    STAT CONTENT
+=========================================================*/
+
+.player-stat-content {
+    display: flex;
+    flex-direction: column;
+}
+
+
+    /*=========================================================
+    LABEL
+=========================================================*/
+
+    .player-stat-content small {
+        margin-bottom: 8px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: .10em;
+        font-size: .72rem;
+        font-weight: 700;
+    }
+
+
+    /*=========================================================
+    VALUE
+=========================================================*/
+
+    .player-stat-content h3 {
+        margin: 0;
+        color: var(--text);
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+
+    /*=========================================================
+    DESCRIPTION
+=========================================================*/
+
+    .player-stat-content span {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: .82rem;
+    }
+
+
+/*=========================================================
+    XP SECTION
+=========================================================*/
+
+.player-xp {
+    padding: 0 30px 30px;
+}
+
+
+/*=========================================================
+    XP HEADER
+=========================================================*/
+
+.player-xp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.player-xp-title {
+    display: flex;
+    flex-direction: column;
+}
+
+    .player-xp-title strong {
+        color: var(--text);
+        font-size: 1rem;
+    }
+
+    .player-xp-title span {
+        color: var(--muted);
+        font-size: .82rem;
+    }
+
+.player-xp-value {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+
+/*=========================================================
+    XP BAR
+=========================================================*/
+
+.player-xp-bar {
+    position: relative;
+    overflow: hidden;
+    height: 16px;
+    border-radius: 999px;
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    box-shadow: inset 0 2px 8px rgba(0,0,0,.30);
+}
+
+
+/*=========================================================
+    XP FILL
+=========================================================*/
+
+.player-xp-fill {
+    position: relative;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient( 90deg, var(--primary), var(--success) );
+    transition: width .6s ease;
+    box-shadow: 0 0 18px rgba(88,166,255,.30);
+}
+
+
+    /*=========================================================
+    XP GLOW
+=========================================================*/
+
+    .player-xp-fill::after {
+        content: "";
+        position: absolute;
+        right: -18px;
+        top: 0;
+        width: 36px;
+        height: 100%;
+        background: radial-gradient( rgba(255,255,255,.55), transparent 70% );
+    }
+
+
+/*=========================================================
+    XP FOOTER
+=========================================================*/
+
+.player-xp-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: .82rem;
+}
+
+    .player-xp-footer strong {
+        color: var(--text);
+    }
+/*=========================================================
+    GITHUB ACTIONS
+=========================================================*/
+
+.github-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+    .github-actions form {
+        margin: 0;
+    }
+
+    .github-actions .btn {
+        min-width: 150px;
+        height: 46px;
+        border-radius: 14px;
+        font-weight: 600;
+        letter-spacing: .02em;
+        transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease;
+    }
+
+        .github-actions .btn:hover {
+            transform: translateY(-2px);
+        }
+
+
+    /*=========================================================
+    PRIMARY BUTTON
+=========================================================*/
+
+    .github-actions .btn-primary {
+        border: none;
+        color: #fff;
+        background: linear-gradient( 135deg, var(--primary), var(--secondary) );
+        box-shadow: 0 10px 22px rgba(88,166,255,.25);
+    }
+
+        .github-actions .btn-primary:hover {
+            box-shadow: 0 16px 30px rgba(88,166,255,.35);
+        }
+
+
+    /*=========================================================
+    DARK BUTTON
+=========================================================*/
+
+    .github-actions .btn-dark {
+        color: var(--text);
+        border: 1px solid var(--border);
+        background: var(--surface2);
+    }
+
+        .github-actions .btn-dark:hover {
+            border-color: var(--primary);
+            background: var(--surface3);
+        }
+
+
+    /*=========================================================
+    DANGER BUTTON
+=========================================================*/
+
+    .github-actions .btn-outline-danger {
+        color: var(--danger);
+        border: 1px solid rgba(248,81,73,.45);
+        background: transparent;
+    }
+
+        .github-actions .btn-outline-danger:hover {
+            color: #fff;
+            background: var(--danger);
+        }
+
+
+    /*=========================================================
+    BUTTON ICONS
+=========================================================*/
+
+    .github-actions .btn i {
+        margin-right: 8px;
+    }
+
+
+/*=========================================================
+    PLAYER BADGES
+=========================================================*/
+
+.player-badge {
+    user-select: none;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+    .player-badge:hover {
+        transform: translateY(-2px);
+    }
+
+
+/*=========================================================
+    STATUS PILLS
+=========================================================*/
+
+.github-status {
+    box-shadow: inset 0 1px rgba(255,255,255,.05);
+}
+
+    .github-status.connected {
+        box-shadow: inset 0 1px rgba(255,255,255,.05), 0 0 18px rgba(63,185,80,.20);
+    }
+
+    .github-status.disconnected {
+        box-shadow: inset 0 1px rgba(255,255,255,.05), 0 0 18px rgba(248,81,73,.15);
+    }
+
+
+/*=========================================================
+    DIVIDER
+=========================================================*/
+
+.player-divider {
+    margin: 0 30px;
+}
+
+
+/*=========================================================
+    CARD ENTRANCE
+=========================================================*/
+
+.player-card {
+    animation: playerCardFade .45s ease;
+}
+
+@keyframes playerCardFade {
+
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/*=========================================================
+    ICON ANIMATION
+=========================================================*/
+
+.player-stat:hover
+.player-stat-icon {
+    transform: scale(1.08) rotate(4deg);
+}
+
+.player-stat-icon {
+    transition: transform .30s ease;
+}
+
+
+/*=========================================================
+    ACCESSIBILITY
+=========================================================*/
+
+.player-card button:focus-visible,
+.player-card a:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(88,166,255,.25);
+}
+
+
+/*=========================================================
+    TEXT SELECTION
+=========================================================*/
+
+.player-card::selection,
+.player-card *::selection {
+    background: var(--primary);
+    color: #fff;
+}
+
+
+/*=========================================================
+    REDUCED MOTION
+=========================================================*/
+
+@media (prefers-reduced-motion:reduce) {
+
+    .player-card,
+    .player-card *,
+    .player-card::before,
+    .player-card::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/*=========================================================
+    RESPONSIVE
+=========================================================*/
+
+@media (max-width:1200px) {
+
+    .player-header {
+        gap: 24px;
+    }
+
+    .player-stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media (max-width:992px) {
+
+    .player-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .player-header-right {
+        width: 100%;
+        align-items: flex-start;
+    }
+
+    .github-actions {
+        width: 100%;
+    }
+
+        .github-actions .btn {
+            flex: 1;
+        }
+}
+
+@media (max-width:768px) {
+
+    .player-header {
+        padding: 22px;
+    }
+
+    .player-header-left {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .player-info {
+        align-items: center;
+    }
+
+    .player-name {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .player-stats {
+        grid-template-columns: 1fr;
+        padding: 22px;
+    }
+
+    .player-xp {
+        padding: 0 22px 22px;
+    }
+}
+
+@media (max-width:576px) {
+
+    .player-avatar {
+        width: 88px;
+        height: 88px;
+    }
+
+    .player-name h2 {
+        font-size: 1.5rem;
+    }
+
+    .github-actions {
+        flex-direction: column;
+    }
+
+        .github-actions .btn {
+            width: 100%;
+        }
+}
+
+
+/*=========================================================
+    PREMIUM EDGE HIGHLIGHT
+=========================================================*/
+
+.player-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    box-shadow: inset 0 1px rgba(255,255,255,.04);
+}
+
+
+/*=========================================================
+    PREMIUM SCROLL SHADOW
+=========================================================*/
+
+.player-card:hover {
+    overflow: visible;
+}

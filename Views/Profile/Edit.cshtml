@@ -1,0 +1,228 @@
+﻿@model DevQuest.ViewModels.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+<div class="container py-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h2 class="mb-0">
+                        Edit Profile
+                    </h2>
+
+                </div>
+
+                <div class="card-body">
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success">
+                            @TempData["Success"]
+                        </div>
+                    }
+
+                    <form asp-action="Edit" method="post">
+
+                        <input asp-for="Developer.Id" type="hidden" />
+
+                        <div asp-validation-summary="All"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="text-center mb-4">
+
+                            <img src="@Model.Developer.AvatarUrl"
+                                 class="rounded-circle shadow mb-3"
+                                 width="160"
+                                 height="160"
+                                 style="object-fit:cover;" />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Developer.AvatarUrl"
+                                   class="form-label">
+                            </label>
+
+                            <input asp-for="Developer.AvatarUrl"
+                                   class="form-control" />
+
+                            <span asp-validation-for="Developer.AvatarUrl"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+
+                                <div class="mb-3">
+
+                                    <label asp-for="Developer.Name"
+                                           class="form-label">
+                                    </label>
+
+                                    <input asp-for="Developer.Name"
+                                           class="form-control" />
+
+                                    <span asp-validation-for="Developer.Name"
+                                          class="text-danger">
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <div class="mb-3">
+
+                                    <label asp-for="Developer.Username"
+                                           class="form-label">
+                                    </label>
+
+                                    <input asp-for="Developer.Username"
+                                           class="form-control" />
+
+                                    <span asp-validation-for="Developer.Username"
+                                          class="text-danger">
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Developer.Email"
+                                   class="form-label">
+                            </label>
+
+                            <input asp-for="Developer.Email"
+                                   class="form-control"
+                                   readonly />
+
+                        </div>
+
+                        <hr />
+
+                        <h4 class="mb-3">
+                            GitHub Integration
+                        </h4>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Developer.GitHubUsername"
+                                   class="form-label">
+                            </label>
+
+                            <input asp-for="Developer.GitHubUsername"
+                                   class="form-control"
+                                   placeholder="octocat" />
+
+                        </div>
+
+                        <div class="form-check form-switch mb-4">
+
+                            <input asp-for="Developer.GitHubConnected"
+                                   class="form-check-input" />
+
+                            <label asp-for="Developer.GitHubConnected"
+                                   class="form-check-label">
+                                GitHub Connected
+                            </label>
+
+                        </div>
+
+                        <hr />
+
+                        <h4 class="mb-3">
+                            Game Statistics
+                        </h4>
+
+                        <div class="row">
+
+                            <div class="col-md-4">
+
+                                <label class="form-label">
+                                    Level
+                                </label>
+
+                                <input class="form-control"
+                                       value="@Model.Developer.Level"
+                                       readonly />
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <label class="form-label">
+                                    XP
+                                </label>
+
+                                <input class="form-control"
+                                       value="@Model.Developer.XP"
+                                       readonly />
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <label class="form-label">
+                                    Streak
+                                </label>
+
+                                <input class="form-control"
+                                       value="@Model.Developer.Streak"
+                                       readonly />
+
+                            </div>
+
+                        </div>
+
+                        <div class="mt-4">
+
+                            <button type="submit"
+                                    class="btn btn-success">
+
+                                Save Changes
+
+                            </button>
+
+                            <a asp-action="Index"
+                               class="btn btn-secondary">
+
+                                Cancel
+
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

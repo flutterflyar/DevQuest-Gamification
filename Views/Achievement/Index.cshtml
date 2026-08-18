@@ -1,0 +1,740 @@
+﻿@model DevQuest.ViewModels.AchievementViewModel
+
+@{
+    ViewData["Title"] =
+        "Achievements";
+}
+
+<div class="container-fluid">
+
+    <!-- ================================================= -->
+    <!-- PAGE HEADER -->
+    <!-- ================================================= -->
+
+    <div class="d-flex
+        justify-content-between
+        align-items-center
+        mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+
+                🏆 Achievement Gallery
+
+            </h2>
+
+            <p class="text-muted mb-0">
+
+                Unlock achievements, earn rewards,
+                and become a legendary developer.
+
+            </p>
+
+        </div>
+
+        <div class="text-end">
+
+            <div class="badge
+                bg-primary
+                fs-6
+                p-3">
+
+                @Model.ProgressText
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================================================= -->
+    <!-- PROGRESS -->
+    <!-- ================================================= -->
+
+    <div class="card player-card mb-4">
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-lg-8">
+
+                    <h4>
+
+                        Achievement Progress
+
+                    </h4>
+
+                    <div class="xp-bar mt-3">
+
+                        <div class="xp-fill"
+                             style="width:
+                            @Model.CompletionPercentage%;">
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex
+                        justify-content-between
+                        mt-2">
+
+                        <small>
+
+                            @Model.UnlockedCount
+                            Unlocked
+
+                        </small>
+
+                        <small>
+
+                            @Model.LockedCount
+                            Locked
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4
+                    text-center">
+
+                    <h1 class="display-4
+                        text-primary">
+
+                        @Model.CompletionPercentage%
+
+                    </h1>
+
+                    <small class="text-muted">
+
+                        Completion
+
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================================================= -->
+    <!-- STATS -->
+    <!-- ================================================= -->
+
+    <div class="row mb-4">
+        <!-- ============================================== -->
+        <!-- TOTAL ACHIEVEMENTS -->
+        <!-- ============================================== -->
+
+        <div class="col-lg-3 mb-3">
+
+            <div class="stats-card h-100">
+
+                <div class="stats-icon">
+
+                    🏆
+
+                </div>
+
+                <div class="stats-content">
+
+                    <h2>
+
+                        @Model.TotalAchievements
+
+                    </h2>
+
+                    <p>
+
+                        Total Achievements
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ============================================== -->
+        <!-- UNLOCKED -->
+        <!-- ============================================== -->
+
+        <div class="col-lg-3 mb-3">
+
+            <div class="stats-card h-100">
+
+                <div class="stats-icon">
+
+                    ⭐
+
+                </div>
+
+                <div class="stats-content">
+
+                    <h2>
+
+                        @Model.UnlockedCount
+
+                    </h2>
+
+                    <p>
+
+                        Unlocked
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ============================================== -->
+        <!-- XP -->
+        <!-- ============================================== -->
+
+        <div class="col-lg-3 mb-3">
+
+            <div class="stats-card h-100">
+
+                <div class="stats-icon">
+
+                    ⚡
+
+                </div>
+
+                <div class="stats-content">
+
+                    <h2>
+
+                        @Model.TotalXPRewards
+
+                    </h2>
+
+                    <p>
+
+                        Achievement XP
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ============================================== -->
+        <!-- COINS -->
+        <!-- ============================================== -->
+
+        <div class="col-lg-3 mb-3">
+
+            <div class="stats-card h-100">
+
+                <div class="stats-icon">
+
+                    🪙
+
+                </div>
+
+                <div class="stats-content">
+
+                    <h2>
+
+                        @Model.TotalCoinRewards
+
+                    </h2>
+
+                    <p>
+
+                        Coins Earned
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- RECENT ACHIEVEMENTS -->
+    <!-- ============================================== -->
+
+    <div class="card player-card mb-4">
+
+        <div class="card-header">
+
+            <h4 class="mb-0">
+
+                🏅 Recently Unlocked
+
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            @if (Model.RecentAchievements.Any())
+            {
+                <div class="row">
+
+                    @foreach (var achievement
+                        in Model.RecentAchievements)
+                    {
+                        <div class="col-lg-4 mb-3">
+
+                            <div class="achievement-mini-card">
+
+                                <div class="achievement-icon">
+
+                                    @achievement.Icon
+
+                                </div>
+
+                                <div>
+
+                                    <h6 class="mb-1">
+
+                                        @achievement.Title
+
+                                    </h6>
+
+                                    <small class="text-muted">
+
+                                        @achievement.UnlockedAt?
+                                        .ToLocalTime()
+                                        .ToString("dd MMM yyyy")
+
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+
+                    <h3>
+
+                        🏆
+
+                    </h3>
+
+                    <h5>
+
+                        No achievements unlocked yet
+
+                    </h5>
+
+                    <p class="text-muted">
+
+                        Complete coding challenges to earn your first achievement.
+
+                    </p>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- ACHIEVEMENT GALLERY -->
+    <!-- ============================================== -->
+
+    <div class="row">
+        @foreach (var achievement in Model.Achievements)
+        {
+            bool unlocked =
+                Model.UnlockedAchievements.Any(x =>
+                    x.AchievementId ==
+                    achievement.Id);
+
+            var playerAchievement =
+                Model.UnlockedAchievements
+                    .FirstOrDefault(x =>
+                        x.AchievementId ==
+                        achievement.Id);
+
+            string cardClass =
+                unlocked
+                    ? "achievement-card unlocked"
+                    : "achievement-card locked";
+
+            <div class="col-xl-4
+                col-lg-6
+                mb-4">
+
+                <div class="@cardClass">
+
+                    <!-- ===================================== -->
+                    <!-- HEADER -->
+                    <!-- ===================================== -->
+
+                    <div class="achievement-header">
+
+                        <div class="achievement-icon-large">
+
+                            @achievement.Icon
+
+                        </div>
+
+                        <div class="achievement-status">
+
+                            @if (unlocked)
+                            {
+                                <span class="badge bg-success">
+
+                                    <i class="bi bi-check-circle-fill"></i>
+
+                                    Unlocked
+
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+
+                                    <i class="bi bi-lock-fill"></i>
+
+                                    Locked
+
+                                </span>
+                            }
+
+                        </div>
+
+                    </div>
+
+                    <!-- ===================================== -->
+                    <!-- BODY -->
+                    <!-- ===================================== -->
+
+                    <div class="achievement-body">
+
+                        <h4>
+
+                            @achievement.Title
+
+                        </h4>
+
+                        <p>
+
+                            @achievement.Description
+
+                        </p>
+
+                        <span class="badge bg-primary">
+
+                            @achievement.Category
+
+                        </span>
+
+                        @if (achievement.IsLegendary)
+                        {
+                            <span class="badge bg-warning">
+
+                                Legendary
+
+                            </span>
+                        }
+                        else if (achievement.IsEpic)
+                        {
+                            <span class="badge bg-danger">
+
+                                Epic
+
+                            </span>
+                        }
+                        else if (achievement.IsRare)
+                        {
+                            <span class="badge bg-info">
+
+                                Rare
+
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">
+
+                                Common
+
+                            </span>
+                        }
+
+                    </div>
+
+                    <!-- ===================================== -->
+                    <!-- REWARDS -->
+                    <!-- ===================================== -->
+
+                    <div class="achievement-rewards">
+
+                        <div>
+
+                            ⚡
+
+                            <strong>
+
+                                @achievement.XPReward XP
+
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            🪙
+
+                            <strong>
+
+                                @achievement.CoinReward Coins
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ===================================== -->
+                    <!-- FOOTER -->
+                    <!-- ===================================== -->
+
+                    <div class="achievement-footer">
+
+                        @if (unlocked &&
+                            playerAchievement != null)
+                        {
+                            <small class="text-success">
+
+                                <i class="bi bi-calendar-check"></i>
+
+                                Unlocked
+
+                                @playerAchievement
+                                .UnlockedAt?
+                                .ToLocalTime()
+                                .ToString("dd MMM yyyy")
+
+                            </small>
+                        }
+                        else
+                        {
+                            <small class="text-muted">
+
+                                Requirement
+
+                                @achievement.RequirementValue
+
+                                @achievement.RequirementType
+
+                            </small>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+    </div>
+
+    <!-- ================================================= -->
+    <!-- EMPTY STATE -->
+    <!-- ================================================= -->
+    @if (!Model.Achievements.Any())
+    {
+        <div class="card player-card">
+
+            <div class="card-body text-center py-5">
+
+                <div class="display-1 mb-3">
+
+                    🏆
+
+                </div>
+
+                <h2>
+
+                    No Achievements Found
+
+                </h2>
+
+                <p class="text-muted">
+
+                    No achievements are available yet.
+                    Seed the default achievements to begin
+                    your DevQuest journey.
+
+                </p>
+
+            </div>
+
+        </div>
+    }
+
+    <!-- ================================================= -->
+    <!-- CATEGORY SUMMARY -->
+    <!-- ================================================= -->
+
+    <div class="row mt-5">
+
+        <div class="col-lg-2 col-md-4 col-6 mb-3">
+
+            <div class="stats-card text-center">
+
+                <h2>
+
+                    @Model.CodingAchievements.Count
+
+                </h2>
+
+                <small>
+
+                    💻 Coding
+
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-2 col-md-4 col-6 mb-3">
+
+            <div class="stats-card text-center">
+
+                <h2>
+
+                    @Model.LevelAchievements.Count
+
+                </h2>
+
+                <small>
+
+                    ⭐ Level
+
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-2 col-md-4 col-6 mb-3">
+
+            <div class="stats-card text-center">
+
+                <h2>
+
+                    @Model.GitHubAchievements.Count
+
+                </h2>
+
+                <small>
+
+                    🐙 GitHub
+
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-2 col-md-4 col-6 mb-3">
+
+            <div class="stats-card text-center">
+
+                <h2>
+
+                    @Model.StreakAchievements.Count
+
+                </h2>
+
+                <small>
+
+                    🔥 Streak
+
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-2 col-md-4 col-6 mb-3">
+
+            <div class="stats-card text-center">
+
+                <h2>
+
+                    @Model.CoinAchievements.Count
+
+                </h2>
+
+                <small>
+
+                    🪙 Coins
+
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-2 col-md-4 col-6 mb-3">
+
+            <div class="stats-card text-center">
+
+                <h2>
+
+                    @Model.XPAchievements.Count
+
+                </h2>
+
+                <small>
+
+                    ⚡ XP
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================================================= -->
+    <!-- FOOTER -->
+    <!-- ================================================= -->
+
+    <div class="text-center mt-5 mb-4">
+
+        <small class="text-muted">
+
+            DevQuest Achievement System
+
+            •
+
+            Unlock achievements by completing coding
+            challenges, earning XP, maintaining streaks,
+            and becoming a legendary developer.
+
+        </small>
+
+    </div>
+
+</div>

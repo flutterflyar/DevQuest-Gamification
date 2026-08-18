@@ -1,0 +1,112 @@
+﻿@model DevQuest.ViewModels.DashboardViewModel
+
+<div class="game-card">
+
+    <div class="section-header">
+
+        <div>
+
+            <h3>🎯 Daily Quests</h3>
+
+            <small class="text-muted">
+
+                Complete quests to earn XP and rewards
+
+            </small>
+
+        </div>
+
+    </div>
+
+    @if (!Model.DailyQuests.Any())
+    {
+        <div class="empty-state">
+
+            <i class="bi bi-controller"></i>
+
+            <p>No daily quests available.</p>
+
+        </div>
+    }
+    else
+    {
+        @foreach (var quest in Model.DailyQuests)
+        {
+            var progress = quest.TargetProgress == 0
+                ? 0
+                : (quest.CurrentProgress * 100) / quest.TargetProgress;
+
+            <div class="quest-card">
+
+                <div class="quest-top">
+
+                    <div>
+
+                        <h5>@quest.Title</h5>
+
+                        <small>
+
+                            @quest.Description
+
+                        </small>
+
+                    </div>
+
+                    @if (quest.IsCompleted)
+                    {
+                        <span class="badge bg-success">
+
+                            Completed
+
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">
+
+                            In Progress
+
+                        </span>
+                    }
+
+                </div>
+
+                <div class="quest-progress mt-3">
+
+                    <div class="progress">
+
+                        <div class="progress-bar bg-success"
+                             style="width:@progress%">
+
+                            @progress%
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="quest-footer mt-3">
+
+                    <span>
+
+                        <i class="bi bi-check-circle"></i>
+
+                        @quest.CurrentProgress /
+                        @quest.TargetProgress
+
+                    </span>
+
+                    <span class="reward">
+
+                        ⭐ +@quest.XPReward XP
+
+                    </span>
+
+                </div>
+
+            </div>
+        }
+    }
+
+</div>

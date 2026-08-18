@@ -1,0 +1,175 @@
+﻿@model DevQuest.ViewModels.DashboardViewModel
+
+<div class="dashboard-widget">
+
+    <!--=========================================
+        HEADER
+    =========================================-->
+
+    <div class="widget-header">
+
+        <div>
+
+            <div class="widget-title">
+
+                <i class="bi bi-trophy-fill text-warning"></i>
+
+                <h3>Achievement Gallery</h3>
+
+            </div>
+
+            <div class="widget-subtitle">
+
+                Unlock badges by completing coding milestones.
+
+            </div>
+
+        </div>
+
+        <div class="widget-counter">
+
+            <strong>@Model.UnlockedAchievements.Count</strong>
+
+            <span>/ @Model.Achievements.Count</span>
+
+        </div>
+
+    </div>
+
+    @if (Model.Achievements.Any())
+    {
+        var percentage = (int)((double)Model.UnlockedAchievements.Count
+                                / Model.Achievements.Count * 100);
+
+        <div class="achievement-progress mt-2">
+
+            <div class="progress">
+
+                <div class="progress-bar bg-warning"
+                     role="progressbar"
+                     style="width:@percentage%">
+                </div>
+
+            </div>
+
+            <div class="progress-label">
+
+                <span>@percentage% Completed</span>
+
+                <span>@Model.UnlockedAchievements.Count / @Model.Achievements.Count</span>
+
+            </div>
+
+        </div>
+
+        <div class="widget-divider"></div>
+    }
+
+    <!--=========================================
+        EMPTY STATE
+    =========================================-->
+    @if (!Model.Achievements.Any())
+    {
+        <div class="widget-empty">
+
+            <i class="bi bi-trophy-fill"></i>
+
+            <h4>No Achievements Yet</h4>
+
+            <p>
+
+                Complete coding challenges, GitHub commits,
+                maintain streaks and solve quests to unlock
+                your first badge.
+
+            </p>
+
+            <a asp-controller="Achievement"
+               asp-action="Index"
+               class="btn btn-warning">
+
+                <i class="bi bi-stars"></i>
+
+                Browse Achievements
+
+            </a>
+
+        </div>
+    }
+    else
+    {
+        foreach (var achievement in Model.Achievements.Take(4))
+        {
+            bool unlocked = Model.UnlockedAchievements
+                .Any(a => a.AchievementId == achievement.Id);
+
+            <div class="widget-item">
+
+                <div class="widget-left">
+
+                    <div class="widget-icon">
+
+                        @(string.IsNullOrWhiteSpace(achievement.Icon)
+                            ? "🏅"
+                            : achievement.Icon)
+
+                    </div>
+
+                    <div class="widget-info">
+
+                        <strong>
+
+                            @achievement.Title
+
+                        </strong>
+
+                        <span>
+
+                            @achievement.Description
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+                @if (unlocked)
+                {
+                    <div class="widget-tag">
+
+                        <i class="bi bi-patch-check-fill"></i>
+
+                        Unlocked
+
+                    </div>
+                }
+                else
+                {
+                    <div class="widget-tag">
+
+                        <i class="bi bi-lock-fill"></i>
+
+                        Locked
+
+                    </div>
+                }
+
+            </div>
+        }
+
+        <div class="widget-footer">
+
+            <a asp-controller="Achievement"
+               asp-action="Index"
+               class="btn btn-outline-warning w-100">
+
+                <i class="bi bi-grid-3x3-gap-fill"></i>
+
+                View All Achievements
+
+            </a>
+
+        </div>
+    }
+
+</div>

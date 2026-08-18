@@ -1,0 +1,64 @@
+﻿@model List<DevQuest.Models.GitHubRepository>
+
+<div class="card shadow-sm border-0">
+
+    <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+
+        <h5 class="mb-0">
+
+            <i class="bi bi-folder2-open text-primary me-2"></i>
+
+            GitHub Repositories
+
+        </h5>
+
+        <span class="badge bg-primary">
+
+            @Model.Count Repository@(Model.Count == 1 ? "" : "ies")
+
+        </span>
+
+    </div>
+
+    <div class="card-body">
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+
+                <i class="bi bi-folder-x display-1 text-muted"></i>
+
+                <h4 class="mt-3">
+
+                    No Repositories Found
+
+                </h4>
+
+                <p class="text-muted">
+
+                    Synchronize your GitHub account to load your repositories.
+
+                </p>
+
+            </div>
+        }
+        else
+        {
+            <div class="row">
+
+                @foreach (var repository in Model)
+                {
+                    <div class="col-xl-4 col-lg-6 col-md-6 mb-4">
+
+                        <partial name="_RepositoryCard"
+                                 model="repository" />
+
+                    </div>
+                }
+
+            </div>
+        }
+
+    </div>
+
+</div>

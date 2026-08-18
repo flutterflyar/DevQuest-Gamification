@@ -1,0 +1,177 @@
+﻿@model List<DevQuest.Models.GitHubIssue>
+
+<div class="card shadow-sm border-0 h-100">
+
+    <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+
+        <h5 class="mb-0">
+
+            <i class="bi bi-exclamation-circle text-warning me-2"></i>
+
+            Latest Issues
+
+        </h5>
+
+        <span class="badge bg-warning text-dark">
+
+            @Model.Count
+
+        </span>
+
+    </div>
+
+    <div class="card-body">
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+
+                <i class="bi bi-exclamation-circle display-4 text-muted"></i>
+
+                <h5 class="mt-3">
+
+                    No Issues Found
+
+                </h5>
+
+                <p class="text-muted mb-0">
+
+                    Synchronize GitHub to load repository issues.
+
+                </p>
+
+            </div>
+        }
+        else
+        {
+            @foreach (var issue in Model
+                .OrderByDescending(x => x.CreatedAt)
+                .Take(10))
+            {
+                <div class="border-bottom pb-3 mb-3">
+
+                    <div class="d-flex justify-content-between align-items-start">
+
+                        <strong>
+
+                            #@issue.Number
+                            @issue.Title
+
+                        </strong>
+
+                        <div>
+
+                            @if (issue.IsOpen)
+                            {
+                                <span class="badge bg-success">
+
+                                    Open
+
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+
+                                    Closed
+
+                                </span>
+                            }
+
+                        </div>
+
+                    </div>
+
+                    <div class="small text-muted mt-2">
+
+                        <i class="bi bi-folder2-open me-1"></i>
+
+                        @issue.RepositoryName
+
+                    </div>
+
+                    <div class="small text-muted">
+
+                        <i class="bi bi-person me-1"></i>
+
+                        @issue.Author
+
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(issue.Assignee))
+                    {
+                        <div class="small text-muted">
+
+                            <i class="bi bi-person-check me-1"></i>
+
+                            Assigned to @issue.Assignee
+
+                        </div>
+                    }
+
+                    <div class="small text-muted">
+
+                        <i class="bi bi-chat-left-text me-1"></i>
+
+                        @issue.Comments Comments
+
+                    </div>
+
+                    <div class="small text-muted">
+
+                        <i class="bi bi-clock me-1"></i>
+
+                        @issue.CreatedAt.ToString("dd MMM yyyy HH:mm")
+
+                    </div>
+
+                    @if (issue.Labels.Any())
+                    {
+                        <div class="mt-3">
+
+                            @foreach (var label in issue.Labels.Take(5))
+                            {
+                                <span class="badge bg-info text-dark me-1">
+
+                                    @label
+
+                                </span>
+                            }
+
+                        </div>
+                    }
+
+                    @if (issue.XPGranted)
+                    {
+                        <div class="mt-3">
+
+                            <span class="badge bg-success">
+
+                                +@issue.XPReward XP Earned
+
+                            </span>
+
+                        </div>
+                    }
+
+                    <div class="mt-3">
+
+                        <a href="@issue.HtmlUrl"
+                           target="_blank"
+                           class="btn btn-sm btn-outline-dark">
+
+                            <i class="bi bi-github me-1"></i>
+
+                            View Issue
+
+                        </a>
+
+                    </div>
+
+                </div>
+            }
+        }
+
+    </div>
+
+</div>

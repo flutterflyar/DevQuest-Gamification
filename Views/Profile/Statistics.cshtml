@@ -1,0 +1,312 @@
+﻿@model DevQuest.ViewModels.StatisticsViewModel
+
+@{
+    ViewData["Title"] = "Developer Statistics";
+}
+
+<div class="container-fluid py-4">
+
+    <h2 class="mb-4">
+        📊 Developer Statistics
+    </h2>
+
+    <!-- Top Cards -->
+
+    <div class="row g-4">
+
+        <div class="col-lg-3">
+
+            <div class="card shadow border-0 text-center">
+
+                <div class="card-body">
+
+                    <h1 class="display-5 text-warning">
+                        @Model.Developer.Level
+                    </h1>
+
+                    <h5>Current Level</h5>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3">
+
+            <div class="card shadow border-0 text-center">
+
+                <div class="card-body">
+
+                    <h1 class="display-5 text-success">
+                        @Model.Developer.XP
+                    </h1>
+
+                    <h5>Total XP</h5>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3">
+
+            <div class="card shadow border-0 text-center">
+
+                <div class="card-body">
+
+                    <h1 class="display-5 text-primary">
+                        @Model.Developer.Streak
+                    </h1>
+
+                    <h5>Day Streak</h5>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3">
+
+            <div class="card shadow border-0 text-center">
+
+                <div class="card-body">
+
+                    <h1 class="display-5 text-danger">
+                        @Model.Developer.TotalAchievements
+                    </h1>
+
+                    <h5>Achievements</h5>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <br />
+
+    <!-- XP Progress -->
+
+    <div class="card shadow border-0">
+
+        <div class="card-header">
+
+            <h4 class="mb-0">
+                Experience Progress
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="progress mb-3"
+                 style="height:35px;">
+
+                <div class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                     style="width:@Model.ProgressPercentage%">
+
+                    @Model.ProgressPercentage%
+
+                </div>
+
+            </div>
+
+            <h5>
+
+                @Model.CurrentXP XP / @Model.RequiredXP XP
+
+            </h5>
+
+        </div>
+
+    </div>
+
+    <br />
+
+    <!-- Statistics -->
+
+    <div class="row">
+
+        <div class="col-lg-6">
+
+            <div class="card shadow border-0">
+
+                <div class="card-header bg-primary text-white">
+
+                    Coding Statistics
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table">
+
+                        <tr>
+
+                            <th>Total Commits</th>
+
+                            <td>
+
+                                @Model.Developer.TotalCommits
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Challenges Solved</th>
+
+                            <td>
+
+                                @Model.Developer.TotalChallengesSolved
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Achievements</th>
+
+                            <td>
+
+                                @Model.Developer.TotalAchievements
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>GitHub</th>
+
+                            <td>
+
+                                @if (Model.Developer.GitHubConnected)
+                                {
+                                    <span class="badge bg-success">
+                                        Connected
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">
+                                        Not Connected
+                                    </span>
+                                }
+
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <div class="card shadow border-0">
+
+                <div class="card-header bg-success text-white">
+
+                    Player Rank
+
+                </div>
+
+                <div class="card-body">
+
+                    <h1 class="display-3 text-center">
+
+                        🏆
+
+                    </h1>
+
+                    <h2 class="text-center">
+
+                        @Model.PlayerRank
+
+                    </h2>
+
+                    <hr />
+
+                    <p class="text-center">
+
+                        Continue completing quests and GitHub
+                        activities to unlock higher ranks.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <br />
+
+    <!-- Achievement Progress -->
+
+    <div class="card shadow border-0">
+
+        <div class="card-header bg-dark text-white">
+
+            Achievement Progress
+
+        </div>
+
+        <div class="card-body">
+
+            @{
+                int achievementPercent =
+                    Math.Min(100,
+                    Model.Developer.TotalAchievements * 10);
+            }
+
+            <div class="progress"
+                 style="height:30px;">
+
+                <div class="progress-bar bg-warning progress-bar-striped progress-bar-animated"
+                     style="width:@achievementPercent%">
+
+                    @achievementPercent%
+
+                </div>
+
+            </div>
+
+            <br />
+
+            <p>
+
+                Unlock more achievements by completing quests,
+                committing code, solving bugs and maintaining
+                your streak.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <br />
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+
+        ← Back to Profile
+
+    </a>
+
+</div>

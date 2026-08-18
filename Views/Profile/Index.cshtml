@@ -1,0 +1,314 @@
+﻿@model DevQuest.ViewModels.ProfileViewModel
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="container-fluid py-4">
+
+    <div class="row">
+
+        <!-- LEFT PANEL -->
+
+        <div class="col-lg-4">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="text-center mb-4">
+
+                    <img src="~/images/default-avatar.png"
+                         width="150"
+                         height="150"
+                         class="mb-3"
+                         alt="DevQuest Logo" />
+
+                    <h2 class="fw-bold">
+                        @Model.Developer.Name
+                    </h2>
+
+                    <h5 class="text-muted">
+                        @@@Model.Developer.Username
+                    </h5>
+
+                    <hr />
+
+                    <div class="row text-center">
+
+                        <div class="col-6 mb-3">
+
+                            <h3 class="text-primary">
+                                @Model.Developer.Level
+                            </h3>
+
+                            <small>Level</small>
+
+                        </div>
+
+                        <div class="col-6 mb-3">
+
+                            <h3 class="text-warning">
+                                @Model.Developer.XP
+                            </h3>
+
+                            <small>Total XP</small>
+
+                        </div>
+
+                        <div class="col-6">
+
+                            <h3 class="text-success">
+                                @Model.Developer.Streak
+                            </h3>
+
+                            <small>Day Streak</small>
+
+                        </div>
+
+                        <div class="col-6">
+
+                            <h3 class="text-danger">
+                                @Model.Developer.TotalAchievements
+                            </h3>
+
+                            <small>Achievements</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT PANEL -->
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-header bg-dark text-white">
+
+                    <h3 class="mb-0">
+
+                        Developer Information
+
+                    </h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-borderless">
+
+                        <tr>
+
+                            <th width="220">
+
+                                Email
+
+                            </th>
+
+                            <td>
+
+                                @Model.Developer.Email
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>
+
+                                GitHub
+
+                            </th>
+
+                            <td>
+
+                                @if (Model.Developer.GitHubConnected)
+                                {
+                                    <span class="badge bg-success">
+                                        Connected
+                                    </span>
+
+                                    <br />
+
+                                    <strong>
+                                        @Model.Developer.GitHubUsername
+                                    </strong>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">
+                                        Not Connected
+                                    </span>
+                                }
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>
+
+                                Total Commits
+
+                            </th>
+
+                            <td>
+
+                                @Model.Developer.TotalCommits
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>
+
+                                Challenges Solved
+
+                            </th>
+
+                            <td>
+
+                                @Model.Developer.TotalChallengesSolved
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>
+
+                                Created
+
+                            </th>
+
+                            <td>
+
+                                @Model.Developer.CreatedAt.ToString("dd MMM yyyy")
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>
+
+                                Last Login
+
+                            </th>
+
+                            <td>
+
+                                @Model.Developer.LastLogin.ToString("dd MMM yyyy hh:mm tt")
+
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <br />
+
+            <!-- Progress -->
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h3 class="mb-0">
+
+                        Progress
+
+                    </h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    <h5>
+
+                        Level @Model.Developer.Level
+
+                    </h5>
+
+                    <div class="progress mb-3"
+                         style="height:30px;">
+
+                        <div class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                             style="width:@Model.ProgressPercentage%">
+
+                            @Model.ProgressPercentage%
+
+                        </div>
+
+                    </div>
+
+                    <p>
+
+                        <strong>
+
+                            @Model.PlayerRank
+
+                        </strong>
+
+                        Developer
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <br />
+
+            <a asp-controller="Profile"
+               asp-action="Edit"
+               class="btn btn-primary">
+
+                Edit Profile
+
+            </a>
+
+            <a asp-controller="Profile"
+               asp-action="Statistics"
+               class="btn btn-success">
+
+                Statistics
+
+            </a>
+
+            <a asp-controller="Profile"
+               asp-action="Settings"
+               class="btn btn-warning">
+
+                Settings
+
+            </a>
+
+            <a asp-controller="Dashboard"
+               asp-action="Index"
+               class="btn btn-secondary">
+
+                Back Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

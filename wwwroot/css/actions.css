@@ -1,0 +1,72 @@
+﻿.action-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.action-btn {
+    width: 100%;
+    background: #161B22;
+    border: 1px solid #30363D;
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    font-size: 28px;
+    transition: .25s;
+    cursor: pointer;
+}
+
+    .action-btn span {
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .action-btn small {
+        color: #8B949E;
+    }
+
+    .action-btn:hover {
+        transform: translateY(-6px);
+        border-color: #58A6FF;
+        box-shadow: 0 15px 30px rgba(88,166,255,.2);
+    }
+
+.action-blue:hover {
+    border-color: #58A6FF;
+}
+
+.action-green:hover {
+    border-color: #3FB950;
+}
+
+.action-orange:hover {
+    border-color: #FB8500;
+}
+
+.action-red:hover {
+    border-color: #F85149;
+}
+
+.action-purple:hover {
+    border-color: #BC8CFF;
+}
+
+.action-cyan:hover {
+    border-color: #56D4DD;
+}
+
+.action-yellow:hover {
+    border-color: #FFD43B;
+}
+
+@media(max-width:768px) {
+
+    .action-grid {
+        grid-template-columns: 1fr;
+    }
+}

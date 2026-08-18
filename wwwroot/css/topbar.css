@@ -1,0 +1,386 @@
+﻿/*=========================================================
+    DEVQUEST TOPBAR
+=========================================================*/
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 950;
+    height: 88px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 36px;
+    background: rgba(13,17,23,.82);
+    backdrop-filter: blur(22px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 8px 30px rgba(0,0,0,.25);
+}
+
+
+    /*=========================================================
+    LEFT SECTION
+=========================================================*/
+
+    .topbar > div:first-child {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+
+    /*=========================================================
+    PAGE TITLE
+=========================================================*/
+
+    .topbar h4 {
+        margin: 0;
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--text);
+        letter-spacing: -.03em;
+        line-height: 1.1;
+    }
+
+
+    /*=========================================================
+    OPTIONAL SUBTITLE
+=========================================================*/
+
+    .topbar .page-subtitle {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: .9rem;
+        font-weight: 500;
+    }
+
+
+/*=========================================================
+    RIGHT SIDE
+=========================================================*/
+
+.top-icons {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+
+/*=========================================================
+    ICON BUTTON
+=========================================================*/
+
+.icon-btn {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border: none;
+    outline: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 16px;
+    background: linear-gradient( 180deg, var(--surface2), var(--surface) );
+    color: var(--text);
+    cursor: pointer;
+    transition: transform .25s ease, background .25s ease, box-shadow .25s ease, border-color .25s ease;
+    border: 1px solid transparent;
+}
+
+
+    /*=========================================================
+    ICON
+=========================================================*/
+
+    .icon-btn i {
+        font-size: 1.1rem;
+    }
+
+
+    /*=========================================================
+    HOVER
+=========================================================*/
+
+    .icon-btn:hover {
+        transform: translateY(-3px);
+        border-color: rgba(88,166,255,.30);
+        background: linear-gradient( 180deg, rgba(88,166,255,.12), rgba(88,166,255,.05) );
+        box-shadow: 0 10px 22px rgba(88,166,255,.18);
+    }
+
+
+    /*=========================================================
+    ACTIVE
+=========================================================*/
+
+    .icon-btn:active {
+        transform: scale(.95);
+    }
+
+
+/*=========================================================
+    PROFILE IMAGE
+=========================================================*/
+
+.profile-image {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--primary);
+    cursor: pointer;
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    box-shadow: 0 0 0 5px rgba(88,166,255,.08);
+}
+
+
+    /*=========================================================
+    PROFILE HOVER
+=========================================================*/
+
+    .profile-image:hover {
+        transform: scale(1.08);
+        border-color: #7CC0FF;
+        box-shadow: 0 0 0 8px rgba(88,166,255,.12), 0 0 35px rgba(88,166,255,.25);
+    }
+
+/*=========================================================
+    NOTIFICATION BADGE
+=========================================================*/
+
+.icon-btn.has-notification::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #F85149;
+    border: 2px solid var(--surface2);
+    box-shadow: 0 0 12px rgba(248,81,73,.45);
+}
+
+
+/*=========================================================
+    ICON GLOW
+=========================================================*/
+
+.icon-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient( circle, rgba(88,166,255,.10), transparent 70% );
+    opacity: 0;
+    transition: .3s;
+}
+
+.icon-btn:hover::before {
+    opacity: 1;
+}
+
+
+/*=========================================================
+    PROFILE WRAPPER
+=========================================================*/
+
+.profile-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+    /*=========================================================
+    ONLINE STATUS
+=========================================================*/
+
+    .profile-wrapper::after {
+        content: "";
+        position: absolute;
+        right: 2px;
+        bottom: 2px;
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: var(--success);
+        border: 2px solid var(--surface2);
+        box-shadow: 0 0 14px rgba(63,185,80,.45);
+    }
+
+
+/*=========================================================
+    PULSE ANIMATION
+=========================================================*/
+
+@keyframes onlinePulse {
+
+    0% {
+        box-shadow: 0 0 0 0 rgba(63,185,80,.45);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(63,185,80,0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(63,185,80,0);
+    }
+}
+
+.profile-wrapper::after {
+    animation: onlinePulse 2.5s infinite;
+}
+
+
+/*=========================================================
+    DIVIDER
+=========================================================*/
+
+.top-icons::before {
+    content: "";
+    width: 1px;
+    height: 42px;
+    background: var(--border);
+    margin-right: 6px;
+}
+
+
+/*=========================================================
+    SCROLL EFFECT
+=========================================================*/
+
+.topbar.scrolled {
+    background: rgba(13,17,23,.92);
+    box-shadow: 0 15px 35px rgba(0,0,0,.35);
+}
+
+
+/*=========================================================
+    ICON ROTATION
+=========================================================*/
+
+.icon-btn:hover i {
+    transform: scale(1.08);
+}
+
+.icon-btn i {
+    transition: transform .25s ease;
+}
+
+
+/*=========================================================
+    PROFILE IMAGE ANIMATION
+=========================================================*/
+
+.profile-image {
+    animation: avatarFade .5s ease;
+}
+
+@keyframes avatarFade {
+
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/*=========================================================
+    RESPONSIVE
+=========================================================*/
+
+@media (max-width:992px) {
+
+    .topbar {
+        padding: 0 24px;
+    }
+
+        .topbar h4 {
+            font-size: 1.55rem;
+        }
+}
+
+@media (max-width:768px) {
+
+    .topbar {
+        height: 74px;
+        padding: 0 18px;
+    }
+
+        .topbar h4 {
+            font-size: 1.3rem;
+        }
+
+    .icon-btn {
+        width: 42px;
+        height: 42px;
+    }
+
+    .profile-image {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+@media (max-width:576px) {
+
+    .topbar {
+        padding: 0 14px;
+    }
+
+    .top-icons {
+        gap: 10px;
+    }
+
+    .icon-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .profile-image {
+        width: 38px;
+        height: 38px;
+    }
+
+    .top-icons::before {
+        display: none;
+    }
+}
+
+
+/*=========================================================
+    ACCESSIBILITY
+=========================================================*/
+
+.icon-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(88,166,255,.25);
+}
+
+.profile-image:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(88,166,255,.30);
+}
+
+
+/*=========================================================
+    REDUCED MOTION
+=========================================================*/
+
+@media (prefers-reduced-motion:reduce) {
+
+    .topbar *,
+    .topbar::before,
+    .topbar::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

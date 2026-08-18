@@ -1,0 +1,133 @@
+﻿/* ===========================================
+   QUEST CARD
+=========================================== */
+
+.quest-card {
+    background: #1A1F29;
+    border: 1px solid #30363D;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: all .3s ease;
+}
+
+    .quest-card:hover {
+        transform: translateY(-5px);
+        border-color: #58A6FF;
+        box-shadow: 0 12px 30px rgba(88,166,255,.18);
+    }
+
+/* ===========================================
+   QUEST HEADER
+=========================================== */
+
+.quest-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+    .quest-top h4,
+    .quest-top h5 {
+        margin: 0;
+        color: #FFFFFF;
+        font-weight: 700;
+    }
+
+    .quest-top p,
+    .quest-top small {
+        color: #8B949E;
+        margin-top: 6px;
+    }
+
+/* ===========================================
+   PROGRESS BAR
+=========================================== */
+
+.progress {
+    height: 12px;
+    background: #30363D;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.progress-bar {
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    transition: width .5s ease;
+}
+
+/* ===========================================
+   QUEST FOOTER
+=========================================== */
+
+.quest-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #8B949E;
+    margin-top: 15px;
+}
+
+.reward {
+    color: #FFD54A;
+    font-weight: 700;
+}
+
+/* ===========================================
+   QUEST STATUS
+=========================================== */
+
+.badge {
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* ===========================================
+   QUEST ACTIONS
+=========================================== */
+
+.quest-card .btn {
+    margin-top: 15px;
+    border-radius: 10px;
+}
+
+/* ===========================================
+   EMPTY STATE
+=========================================== */
+
+.empty-state {
+    text-align: center;
+    padding: 50px 20px;
+    color: #8B949E;
+}
+
+    .empty-state i {
+        font-size: 50px;
+        margin-bottom: 20px;
+        color: #58A6FF;
+    }
+
+/* ===========================================
+   RESPONSIVE
+=========================================== */
+
+@media (max-width:768px) {
+
+    .quest-top {
+        flex-direction: column;
+    }
+
+    .quest-footer {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .quest-card {
+        padding: 18px;
+    }
+}

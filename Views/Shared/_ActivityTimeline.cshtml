@@ -1,0 +1,122 @@
+﻿@model DevQuest.ViewModels.DashboardViewModel
+
+<div class="game-card">
+
+    <div class="section-header">
+
+        <h3>
+
+            ⚡ Live Activity
+
+        </h3>
+
+        <small>
+
+            Recent developer events
+
+        </small>
+
+    </div>
+
+    @if (!Model.Activities.Any())
+    {
+        <div class="empty-state">
+
+            <i class="bi bi-activity"></i>
+
+            <p>
+
+                No activity yet.
+
+            </p>
+
+        </div>
+    }
+    else
+    {
+        <div class="activity-list">
+
+            @foreach (var activity in Model.Activities)
+            {
+                <div class="activity-item">
+
+                    <div class="activity-icon">
+
+                        @{
+                            string icon = "💻";
+
+                            switch (activity.ActivityType)
+                            {
+                                case "Commit":
+                                    icon = "🚀";
+                                    break;
+
+                                case "Challenge":
+                                    icon = "🎯";
+                                    break;
+
+                                case "Achievement":
+                                    icon = "🏆";
+                                    break;
+
+                                case "Level":
+                                    icon = "⭐";
+                                    break;
+
+                                case "Pull Request":
+                                    icon = "🔀";
+                                    break;
+
+                                case "Issue":
+                                    icon = "🐞";
+                                    break;
+
+                                case "Code Review":
+                                    icon = "👀";
+                                    break;
+
+                                case "Daily Quest":
+                                    icon = "📅";
+                                    break;
+                            }
+                        }
+
+                        @icon
+
+                    </div>
+
+                    <div class="activity-body">
+
+                        <h5>
+
+                            @activity.Title
+
+                        </h5>
+
+                        <p>
+
+                            @activity.Description
+
+                        </p>
+
+                        <small>
+
+                            @activity.CreatedAt.ToLocalTime().ToString("dd MMM yyyy • hh:mm tt")
+
+                        </small>
+
+                    </div>
+
+                    <div class="activity-xp">
+
+                        +@activity.XPEarned XP
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

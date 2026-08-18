@@ -1,0 +1,440 @@
+﻿@model DevQuest.ViewModels.GitHubViewModel
+
+@{
+    ViewData["Title"] = "GitHub";
+}
+
+<div class="container-fluid">
+
+    <!-- ===================================================== -->
+    <!-- PAGE HEADER -->
+    <!-- ===================================================== -->
+
+    <div class="row mb-4">
+
+        <div class="col-12">
+
+            <div class="card glass-card">
+
+                <div class="card-body d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <h2 class="mb-2">
+
+                            <i class="bi bi-github me-2"></i>
+
+                            GitHub Integration
+
+                        </h2>
+
+                        <p class="text-muted mb-0">
+
+                            Connect GitHub to synchronize repositories,
+                            commits, pull requests, issues and automatically
+                            earn XP inside DevQuest.
+
+                        </p>
+
+                    </div>
+
+                    @if (Model.IsConnected)
+                    {
+                        <span class="badge bg-success fs-6">
+
+                            Connected
+
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger fs-6">
+
+                            Not Connected
+
+                        </span>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- NOT CONNECTED -->
+    <!-- ===================================================== -->
+    @if (!Model.IsConnected)
+    {
+        <div class="card glass-card">
+
+            <div class="card-body text-center py-5">
+
+                <i class="bi bi-github display-1 mb-4"></i>
+
+                <h2>
+
+                    Connect Your GitHub Account
+
+                </h2>
+
+                <p class="text-muted mb-4">
+
+                    Once connected, DevQuest will automatically synchronize
+                    your repositories, commits, pull requests, issues,
+                    achievements and XP.
+
+                </p>
+
+                <a asp-controller="GitHub"
+                   asp-action="Connect"
+                   class="btn btn-success btn-lg">
+
+                    <i class="bi bi-github me-2"></i>
+
+                    Connect GitHub
+
+                </a>
+
+            </div>
+
+        </div>
+    }
+    else
+    {
+
+        <div class="row">
+
+            <!-- ============================================= -->
+            <!-- PROFILE -->
+            <!-- ============================================= -->
+
+            <div class="col-lg-4">
+
+                <div class="card glass-card mb-4">
+
+                    <div class="card-body text-center">
+
+                        <img src="~/images/default-avatar.png"
+                             width="150"
+                             height="150"
+                             class="mb-3"
+                             alt="DevQuest Logo" />
+
+                        <h3>
+
+                            @Model.Name
+
+                        </h3>
+
+                        <p class="text-muted">
+
+                            @@@Model.Username
+
+                        </p>
+
+                        <div class="alert alert-success">
+
+                            <strong>
+
+                                Currently Connected
+
+                            </strong>
+
+                            <br />
+
+                            @@@Model.Username
+
+                        </div>
+
+                        <hr />
+
+                        <div class="row text-center">
+
+                            <div class="col">
+
+                                <h4>
+
+                                    @Model.Followers
+
+                                </h4>
+
+                                <small>
+
+                                    Followers
+
+                                </small>
+
+                            </div>
+
+                            <div class="col">
+
+                                <h4>
+
+                                    @Model.Following
+
+                                </h4>
+
+                                <small>
+
+                                    Following
+
+                                </small>
+
+                            </div>
+
+                            <div class="col">
+
+                                <h4>
+
+                                    @Model.Repositories
+
+                                </h4>
+
+                                <small>
+
+                                    Repositories
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ============================================= -->
+            <!-- STATISTICS -->
+            <!-- ============================================= -->
+
+            <div class="col-lg-8">
+
+                <div class="row">
+
+                    <div class="col-md-3 mb-3">
+
+                        <div class="card stat-card">
+
+                            <div class="card-body text-center">
+
+                                <h2>@Model.TotalCommits</h2>
+
+                                <small>Commits</small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+
+                        <div class="card stat-card">
+
+                            <div class="card-body text-center">
+
+                                <h2>@Model.PullRequests</h2>
+
+                                <small>Pull Requests</small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+
+                        <div class="card stat-card">
+
+                            <div class="card-body text-center">
+
+                                <h2>@Model.Issues</h2>
+
+                                <small>Issues</small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+
+                        <div class="card stat-card">
+
+                            <div class="card-body text-center">
+
+                                <h2>@Model.Stars</h2>
+
+                                <small>Stars</small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ========================================= -->
+                <!-- REPOSITORIES -->
+                <!-- ========================================= -->
+
+                <div class="card glass-card">
+
+                    <div class="card-header">
+
+                        Recent Repositories
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <table class="table table-dark table-hover align-middle">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Repository</th>
+
+                                    <th>Language</th>
+
+                                    <th>Stars</th>
+
+                                    <th>Forks</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                @if (Model.RepositoriesList.Any())
+                                {
+                                    @foreach (var repo in Model.RepositoriesList)
+                                    {
+                                        <tr>
+
+                                            <td>
+
+                                                @repo.RepositoryName
+
+                                            </td>
+
+                                            <td>
+
+                                                @repo.Language
+
+                                            </td>
+
+                                            <td>
+
+                                                @repo.Stars
+
+                                            </td>
+
+                                            <td>
+
+                                                @repo.Forks
+
+                                            </td>
+
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+
+                                        <td colspan="4"
+                                            class="text-center">
+
+                                            No repositories synchronized.
+
+                                        </td>
+
+                                    </tr>
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- ========================================= -->
+                <!-- ACTIONS -->
+                <!-- ========================================= -->
+
+                <div class="mt-4 d-flex flex-wrap gap-3">
+
+                    <form asp-controller="GitHub"
+                          asp-action="Sync"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit"
+                                class="btn btn-primary">
+
+                            <i class="bi bi-arrow-repeat me-2"></i>
+
+                            Sync Now
+
+                        </button>
+
+                    </form>
+
+                    <form asp-controller="GitHub"
+                          asp-action="SwitchAccount"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit"
+                                class="btn btn-warning">
+
+                            <i class="bi bi-arrow-left-right me-2"></i>
+
+                            Switch GitHub Account
+
+                        </button>
+
+                    </form>
+
+                    <form asp-controller="GitHub"
+                          asp-action="Disconnect"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit"
+                                class="btn btn-danger">
+
+                            <i class="bi bi-plug me-2"></i>
+
+                            Disconnect
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    }
+
+</div>

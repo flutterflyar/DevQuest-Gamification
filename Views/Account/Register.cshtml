@@ -1,0 +1,222 @@
+﻿@model DevQuest.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Register";
+    Layout = "_AuthLayout";
+}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <!--=========================================
+            HEADER
+        =========================================-->
+
+        <div class="auth-header">
+
+            <div class="auth-logo">
+
+                <div class="logo-circle">
+
+                    <i class="bi bi-controller"></i>
+
+                </div>
+
+            </div>
+
+            <h1>DevQuest</h1>
+
+            <h2>Create Developer Profile</h2>
+
+            <p>
+                Join DevQuest and level up your coding journey.
+            </p>
+
+        </div>
+
+        <div asp-validation-summary="ModelOnly"
+             class="validation-summary">
+        </div>
+
+        <form asp-action="Register" method="post">
+
+            <!--=========================================
+                FULL NAME
+            =========================================-->
+
+            <div class="auth-group">
+
+                <label asp-for="Name"></label>
+
+                <div class="auth-input">
+
+                    <i class="bi bi-person-fill"></i>
+
+                    <input asp-for="Name"
+                           placeholder="Enter your full name" />
+
+                </div>
+
+                <span asp-validation-for="Name"
+                      class="field-validation-error">
+                </span>
+
+            </div>
+
+            <!--=========================================
+                USERNAME
+            =========================================-->
+
+            <div class="auth-group">
+
+                <label asp-for="Username"></label>
+
+                <div class="auth-input">
+
+                    <i class="bi bi-at"></i>
+
+                    <input asp-for="Username"
+                           placeholder="Choose a username" />
+
+                </div>
+
+                <span asp-validation-for="Username"
+                      class="field-validation-error">
+                </span>
+
+            </div>
+
+            <!--=========================================
+                EMAIL
+            =========================================-->
+
+            <div class="auth-group">
+
+                <label asp-for="Email"></label>
+
+                <div class="auth-input">
+
+                    <i class="bi bi-envelope-fill"></i>
+
+                    <input asp-for="Email"
+                           autocomplete="email"
+                           placeholder="Enter email address" />
+
+                </div>
+
+                <span asp-validation-for="Email"
+                      class="field-validation-error">
+                </span>
+
+            </div>
+
+            <!--=========================================
+                PASSWORD
+            =========================================-->
+
+            <div class="auth-group">
+
+                <label asp-for="Password"></label>
+
+                <div class="auth-input">
+
+                    <i class="bi bi-lock-fill"></i>
+
+                    <input asp-for="Password"
+                           autocomplete="new-password"
+                           placeholder="Create password" />
+
+                </div>
+
+                <span asp-validation-for="Password"
+                      class="field-validation-error">
+                </span>
+
+            </div>
+
+            <!--=========================================
+                CONFIRM PASSWORD
+            =========================================-->
+
+            <div class="auth-group">
+
+                <label asp-for="ConfirmPassword"></label>
+
+                <div class="auth-input">
+
+                    <i class="bi bi-shield-lock-fill"></i>
+
+                    <input asp-for="ConfirmPassword"
+                           autocomplete="new-password"
+                           placeholder="Confirm password" />
+
+                </div>
+
+                <span asp-validation-for="ConfirmPassword"
+                      class="field-validation-error">
+                </span>
+
+            </div>
+
+            <!--=========================================
+                PASSWORD NOTE
+            =========================================-->
+
+            <div class="password-hint">
+
+                <i class="bi bi-info-circle-fill"></i>
+
+                Password should contain at least 8 characters.
+
+            </div>
+
+            <!--=========================================
+                REGISTER BUTTON
+            =========================================-->
+
+            <button type="submit"
+                    class="btn-auth">
+
+                <i class="bi bi-rocket-takeoff-fill"></i>
+
+                Create Account
+
+            </button>
+
+        </form>
+
+        <!--=========================================
+            FOOTER
+        =========================================-->
+
+        <div class="auth-divider">
+
+            <span>OR</span>
+
+        </div>
+
+        <div class="auth-footer">
+
+            <p>
+
+                Already have an account?
+
+            </p>
+
+            <a asp-action="Login">
+
+                Sign In
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

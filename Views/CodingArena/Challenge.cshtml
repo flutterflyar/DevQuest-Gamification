@@ -1,0 +1,1052 @@
+﻿@model DevQuest.Models.CodingChallenge
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container-fluid py-4">
+
+    <!-- ===================================================== -->
+    <!-- PAGE HEADER -->
+    <!-- ===================================================== -->
+
+    <div class="row align-items-center mb-4">
+
+        <div class="col-lg-8">
+
+            <div class="d-flex align-items-center">
+
+                <a asp-controller="CodingArena"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary me-3">
+
+                    <i class="bi bi-arrow-left"></i>
+
+                </a>
+
+                <div>
+
+                    <h2 class="fw-bold mb-1">
+
+                        ⚔ @Model.Title
+
+                    </h2>
+
+                    <small class="text-muted">
+
+                        Welcome to the DevQuest Coding Arena
+
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4 text-end">
+
+            <span class="badge bg-warning fs-6 me-2">
+
+                ⭐ @Model.XPReward XP
+
+            </span>
+
+            <span class="badge bg-success fs-6">
+
+                🪙 @Model.CoinReward Coins
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- MAIN LAYOUT -->
+    <!-- ===================================================== -->
+
+    <div class="row">
+
+        <!-- ================================================= -->
+        <!-- LEFT PANEL -->
+        <!-- ================================================= -->
+
+        <div class="col-lg-5">
+
+            <!-- Mission -->
+
+            <div class="card shadow-sm border-0 mb-4">
+
+                <div class="card-header bg-dark text-white">
+
+                    <h5 class="mb-0">
+
+                        🎯 Mission Brief
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <h4 class="fw-bold">
+
+                        @Model.Title
+
+                    </h4>
+
+                    <p class="text-muted">
+
+                        @Model.Description
+
+                    </p>
+
+                    <hr />
+
+                    <p>
+
+                        @Model.Instructions
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Challenge Information -->
+
+            <div class="card shadow-sm border-0 mb-4">
+
+                <div class="card-header">
+
+                    <h5 class="mb-0">
+
+                        📊 Challenge Information
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row text-center">
+
+                        <div class="col">
+
+                            <small class="text-muted">
+
+                                Difficulty
+
+                            </small>
+
+                            <h5 class="mt-2">
+
+                                @Model.Difficulty
+
+                            </h5>
+
+                        </div>
+
+                        <div class="col">
+
+                            <small class="text-muted">
+
+                                Category
+
+                            </small>
+
+                            <h5 class="mt-2">
+
+                                @Model.Category
+
+                            </h5>
+
+                        </div>
+
+                        <div class="col">
+
+                            <small class="text-muted">
+
+                                Language
+
+                            </small>
+
+                            <h5 class="mt-2">
+
+                                @Model.Language
+
+                            </h5>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Input -->
+
+            <div class="card shadow-sm border-0 mb-4">
+
+                <div class="card-header">
+
+                    <h5 class="mb-0">
+
+                        📥 Input
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+
+                        @Model.InputDescription
+
+                    </p>
+
+                    <pre class="bg-light rounded p-3">
+
+@Model.SampleInput
+
+                    </pre>
+
+                </div>
+
+            </div>
+
+            <!-- Output -->
+
+            <div class="card shadow-sm border-0 mb-4">
+
+                <div class="card-header">
+
+                    <h5 class="mb-0">
+
+                        📤 Expected Output
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+
+                        @Model.OutputDescription
+
+                    </p>
+
+                    <pre class="bg-light rounded p-3">
+
+@Model.SampleOutput
+
+                    </pre>
+
+                </div>
+
+            </div>
+
+            <!-- Explanation -->
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-header">
+
+                    <h5 class="mb-0">
+
+                        💡 Explanation
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    @Model.Explanation
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================================================= -->
+        <!-- RIGHT PANEL -->
+        <!-- ================================================= -->
+
+        <div class="col-lg-7">
+
+            <!-- ============================================= -->
+            <!-- CODE EDITOR -->
+            <!-- ============================================= -->
+
+            <div class="card shadow border-0 mb-4">
+
+                <div class="card-header bg-dark text-white">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <h5 class="mb-0">
+
+                            💻 DevQuest Code Editor
+
+                        </h5>
+
+                        <span class="badge bg-success">
+
+                            @Model.Language
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="card-body p-0">
+
+                    <!-- Toolbar -->
+
+                    <div class="border-bottom bg-light p-3">
+
+                        <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+                            <div>
+
+                                <button id="runCode"
+                                        class="btn btn-success me-2">
+
+                                    <i class="bi bi-play-fill me-1"></i>
+
+                                    Run Code
+
+                                </button>
+
+                                <button id="submitCode"
+                                        class="btn btn-primary me-2">
+
+                                    <i class="bi bi-check-circle me-1"></i>
+
+                                    Submit
+
+                                </button>
+
+                                <button id="resetCode"
+                                        class="btn btn-outline-danger me-2">
+
+                                    <i class="bi bi-arrow-counterclockwise me-1"></i>
+
+                                    Reset
+
+                                </button>
+
+                                <button id="saveDraft"
+                                        class="btn btn-outline-secondary">
+
+                                    <i class="bi bi-save me-1"></i>
+
+                                    Save Draft
+
+                                </button>
+
+                            </div>
+
+                            <span class="badge bg-dark">
+
+                                .NET 10
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Monaco Editor -->
+
+                    <div id="editor"
+                         style="
+                        width:100%;
+                        height:70vh;
+                        min-height:650px;">
+                    </div>
+
+                    <textarea id="starterCode" hidden>
+
+@if (!string.IsNullOrWhiteSpace(Model.StarterCode))
+{
+@Html.Raw(Model.StarterCode)
+}
+else
+{
+@:using System;
+@:
+@:class Program
+@:{
+@:    static void Main(string[] args)
+@:    {
+@:
+@:    }
+@:}
+}
+
+                    </textarea>
+
+                </div>
+
+            </div>
+
+            <!-- ============================================= -->
+            <!-- CONSOLE OUTPUT -->
+            <!-- ============================================= -->
+
+            <div class="card shadow border-0 mb-4">
+
+                <div class="card-header bg-secondary text-white">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <h5 class="mb-0">
+
+                            🖥 Console Output
+
+                        </h5>
+
+                        <span class="badge bg-success">
+
+                            Ready
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="card-body bg-dark p-0">
+
+                    <pre id="consoleOutput"
+                         style="
+                    margin:0;
+                    min-height:180px;
+                    padding:20px;
+                    color:#00FF66;
+                    background:#1E1E1E;
+                    font-family:Consolas;
+                    font-size:14px;">
+
+                    Waiting for execution...
+
+                </pre>
+
+            </div>
+
+        </div>
+
+        <!-- ============================================= -->
+        <!-- TEST CASES -->
+        <!-- ============================================= -->
+
+        <div class="card shadow border-0 mb-4">
+
+            <div class="card-header">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <h5 class="mb-0">
+
+                        🧪 Test Cases
+
+                    </h5>
+
+                    <span class="badge bg-primary">
+
+                        0 / @Model.TotalTestCases Passed
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="card-body">
+
+                @if (Model.TestInputs.Any())
+                {
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>#</th>
+
+                                <th>Input</th>
+
+                                <th>Expected Output</th>
+
+                                <th>Status</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @for (int i = 0; i < Model.TestInputs.Count; i++)
+                            {
+                                <tr>
+
+                                    <td>
+
+                                        @(i + 1)
+
+                                    </td>
+
+                                    <td>
+
+                                        <code>
+
+                                            @Model.TestInputs[i]
+
+                                        </code>
+
+                                    </td>
+
+                                    <td>
+
+                                        <code>
+
+                                            @Model.ExpectedOutputs[i]
+
+                                        </code>
+
+                                    </td>
+
+                                    <td>
+
+                                        <span class="badge bg-secondary">
+
+                                            Pending
+
+                                        </span>
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+                }
+                else
+                {
+                    <div class="alert alert-info mb-0">
+
+                        No test cases available.
+
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+        <!-- ============================================= -->
+        <!-- GAME HUD -->
+        <!-- ============================================= -->
+
+        <div class="row">
+
+            <div class="col-md-4 mb-3">
+
+                <div class="card border-success shadow-sm h-100">
+
+                    <div class="card-body text-center">
+
+                        <h6 class="text-muted">
+
+                            XP Reward
+
+                        </h6>
+
+                        <h2 class="text-success fw-bold">
+
+                            ⭐ @Model.XPReward
+
+                        </h2>
+
+                        <small>
+
+                            Experience
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+                <div class="card border-warning shadow-sm h-100">
+
+                    <div class="card-body text-center">
+
+                        <h6 class="text-muted">
+
+                            Coins
+
+                        </h6>
+
+                        <h2 class="text-warning fw-bold">
+
+                            🪙 @Model.CoinReward
+
+                        </h2>
+
+                        <small>
+
+                            Reward
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+                <div class="card border-danger shadow-sm h-100">
+
+                    <div class="card-body text-center">
+
+                        <h6 class="text-muted">
+
+                            Timer
+
+                        </h6>
+
+                        <h2 id="challengeTimer"
+                            class="text-danger fw-bold">
+
+                            @Model.TimeLimitSeconds s
+
+                        </h2>
+
+                        <small>
+
+                            Remaining
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ============================================= -->
+        <!-- PROGRESS -->
+        <!-- ============================================= -->
+
+        <div class="card shadow-sm border-0 mb-4">
+
+            <div class="card-header">
+
+                <h5 class="mb-0">
+
+                    🎮 Mission Progress
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between mb-2">
+
+                    <strong>
+
+                        Challenge Completion
+
+                    </strong>
+
+                    <span id="progressPercentage">
+
+                        0%
+
+                    </span>
+
+                </div>
+
+                <div class="progress"
+                     style="height:12px;">
+
+                    <div id="challengeProgress"
+                         class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                         style="width:0%;">
+                    </div>
+
+                </div>
+
+                <div class="row text-center mt-4">
+
+                    <div class="col">
+
+                        <h4 id="passedTests"
+                            class="text-success">
+
+                            0
+
+                        </h4>
+
+                        <small>
+
+                            Passed
+
+                        </small>
+
+                    </div>
+
+                    <div class="col">
+
+                        <h4 id="failedTests"
+                            class="text-danger">
+
+                            0
+
+                        </h4>
+
+                        <small>
+
+                            Failed
+
+                        </small>
+
+                    </div>
+
+                    <div class="col">
+
+                        <h4 id="attemptCount"
+                            class="text-primary">
+
+                            0
+
+                        </h4>
+
+                        <small>
+
+                            Attempts
+
+                        </small>
+
+                    </div>
+
+                    <div class="col">
+
+                        <h4 id="accuracy"
+                            class="text-warning">
+
+                            0%
+
+                        </h4>
+
+                        <small>
+
+                            Accuracy
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ============================================= -->
+        <!-- DAILY QUEST -->
+        <!-- ============================================= -->
+
+        <div class="card shadow-sm border-0 mb-4">
+
+            <div class="card-header">
+
+                <h5 class="mb-0">
+
+                    📅 Daily Quest
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="alert alert-info mb-0">
+
+                    Finish this challenge to receive bonus XP,
+                    increase your daily streak and unlock
+                    additional achievements.
+
+                </div>
+
+            </div>
+
+        </div>
+        <!-- ============================================= -->
+        <!-- ACHIEVEMENTS -->
+        <!-- ============================================= -->
+
+        <div class="card shadow-sm border-0 mb-4">
+
+            <div class="card-header">
+
+                <h5 class="mb-0">
+
+                    🏆 Possible Rewards
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="row text-center">
+
+                    <div class="col">
+
+                        <div class="display-6">
+
+                            🥉
+
+                        </div>
+
+                        <small>
+
+                            First Solve
+
+                        </small>
+
+                    </div>
+
+                    <div class="col">
+
+                        <div class="display-6">
+
+                            ⚡
+
+                        </div>
+
+                        <small>
+
+                            Speed Run
+
+                        </small>
+
+                    </div>
+
+                    <div class="col">
+
+                        <div class="display-6">
+
+                            🎯
+
+                        </div>
+
+                        <small>
+
+                            Perfect Solution
+
+                        </small>
+
+                    </div>
+
+                    <div class="col">
+
+                        <div class="display-6">
+
+                            👑
+
+                        </div>
+
+                        <small>
+
+                            Arena Master
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+@section Scripts
+{
+    <!-- ============================================= -->
+    <!-- MONACO EDITOR -->
+    <!-- ============================================= -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>
+
+    <script>
+
+        let editor;
+
+        require.config({
+
+        paths: {
+
+        vs: "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs"
+
+        }
+
+        });
+
+        require(["vs/editor/editor.main"], function () {
+
+        editor = monaco.editor.create(
+
+        document.getElementById("editor"),
+
+        {
+
+        value: document.getElementById("starterCode").value,
+
+        language: "csharp",
+
+        theme: "vs-dark",
+
+        automaticLayout: true,
+
+        fontSize: 15,
+
+        fontFamily: "Consolas",
+
+        minimap:
+        {
+        enabled: true
+        },
+
+        roundedSelection: true,
+
+        scrollBeyondLastLine: false,
+
+        wordWrap: "on",
+
+        formatOnPaste: true,
+
+        formatOnType: true
+
+        });
+
+        });
+
+        // ===========================================
+        // RUN CODE
+        // ===========================================
+
+        document
+        .getElementById("runCode")
+        .addEventListener("click", function () {
+
+        document
+        .getElementById("consoleOutput")
+        .textContent =
+        "Compiling...\n\nExecuting...\n\n(No execution engine connected yet.)";
+
+        });
+
+        // ===========================================
+        // RESET
+        // ===========================================
+
+        document
+        .getElementById("resetCode")
+        .addEventListener("click", function () {
+
+        editor.setValue(
+        document.getElementById("starterCode").value);
+
+        document
+        .getElementById("consoleOutput")
+        .textContent =
+        "Editor reset successfully.";
+
+        });
+
+        // ===========================================
+        // SAVE DRAFT
+        // ===========================================
+
+        document
+        .getElementById("saveDraft")
+        .addEventListener("click", function () {
+
+        localStorage.setItem(
+
+        "DevQuestDraft",
+
+        editor.getValue()
+
+        );
+
+        alert("Draft saved successfully.");
+
+        });
+
+        // ===========================================
+        // LOAD DRAFT
+        // ===========================================
+
+        window.onload = function () {
+
+        const draft =
+        localStorage.getItem(
+        "DevQuestDraft");
+
+        if (draft && editor) {
+
+        editor.setValue(
+        draft);
+
+        }
+
+        };
+
+        // ===========================================
+        // SUBMIT
+        // ===========================================
+
+        document
+        .getElementById("submitCode")
+        .addEventListener("click", function () {
+
+        alert(
+
+        "Submission engine will be connected in the next phase."
+
+        );
+
+        });
+
+    </script>
+
+}

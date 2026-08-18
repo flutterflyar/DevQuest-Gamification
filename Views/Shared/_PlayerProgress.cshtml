@@ -1,0 +1,52 @@
+﻿@model DevQuest.ViewModels.DashboardViewModel
+
+<div class="game-card">
+
+    <h3>
+
+        🚀 Current Progress
+
+    </h3>
+
+    <div class="progress-item">
+
+        <span>
+
+            Level Progress
+
+        </span>
+
+        <span>
+
+            @Model.LevelProgress%
+
+        </span>
+
+    </div>
+
+    <div class="progress">
+
+        <div class="progress-bar bg-success"
+             style="width:@Model.LevelProgress%">
+        </div>
+
+    </div>
+
+    <div class="mt-4">
+
+        <span>
+
+            XP Required
+
+        </span>
+
+        <h4>
+
+            @Model.XPToNextLevel XP
+
+        </h4>
+
+    </div>
+
+</div>
+</div>

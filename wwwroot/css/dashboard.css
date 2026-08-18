@@ -1,0 +1,573 @@
+﻿/*=========================================================
+    ACHIEVEMENT PAGE
+=========================================================*/
+
+.achievement-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    overflow: hidden;
+    transition: .35s;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow);
+}
+
+    .achievement-card:hover {
+        transform: translateY(-8px);
+        border-color: var(--primary);
+        box-shadow: 0 20px 45px rgba(0,0,0,.40);
+    }
+
+    .achievement-card.unlocked {
+        border-color: rgba(63,185,80,.45);
+    }
+
+    .achievement-card.locked {
+        opacity: .75;
+        filter: grayscale(.35);
+    }
+
+.achievement-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px;
+    background: rgba(255,255,255,.02);
+    border-bottom: 1px solid var(--border);
+}
+
+.achievement-icon-large {
+    width: 82px;
+    height: 82px;
+    border-radius: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 38px;
+    background: linear-gradient( 135deg, var(--primary), var(--secondary));
+    box-shadow: 0 0 35px rgba(88,166,255,.25);
+}
+
+.achievement-status .badge {
+    font-size: .80rem;
+    padding: 9px 14px;
+    border-radius: 25px;
+}
+
+.achievement-body {
+    padding: 24px;
+    flex: 1;
+}
+
+    .achievement-body h4 {
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .achievement-body p {
+        color: var(--muted);
+        min-height: 55px;
+        margin-bottom: 18px;
+        line-height: 1.6;
+    }
+
+    .achievement-body .badge {
+        margin-right: 6px;
+        margin-bottom: 6px;
+    }
+/*=========================================================
+    ACHIEVEMENT REWARDS
+=========================================================*/
+
+.achievement-rewards {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 18px 22px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,.02);
+}
+
+    .achievement-rewards div {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        color: var(--text);
+    }
+
+/*=========================================================
+    ACHIEVEMENT FOOTER
+=========================================================*/
+
+.achievement-footer {
+    padding: 18px 22px;
+    background: rgba(255,255,255,.015);
+}
+
+    .achievement-footer small {
+        color: var(--muted);
+        font-size: .85rem;
+    }
+
+/*=========================================================
+    MINI ACHIEVEMENT CARD
+=========================================================*/
+
+.achievement-mini-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    transition: .30s;
+    height: 100%;
+}
+
+    .achievement-mini-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary);
+        background: var(--surface3);
+    }
+
+.achievement-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    background: linear-gradient( 135deg, var(--primary), var(--secondary));
+    color: white;
+    flex-shrink: 0;
+}
+
+/*=========================================================
+    ACHIEVEMENT PROGRESS BAR
+=========================================================*/
+
+.achievement-progress {
+    height: 14px;
+    background: var(--surface3);
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.achievement-progress-fill {
+    height: 100%;
+    border-radius: 30px;
+    background: linear-gradient( 90deg, var(--success), var(--primary));
+    transition: width .5s ease;
+}
+
+/*=========================================================
+    ACHIEVEMENT STATISTICS
+=========================================================*/
+
+.stats-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    transition: .30s;
+    box-shadow: var(--shadow);
+}
+
+    .stats-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--primary);
+    }
+
+.stats-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    background: linear-gradient( 135deg, var(--primary), var(--secondary));
+}
+
+.stats-content h2 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.stats-content p {
+    margin: 0;
+    color: var(--muted);
+}
+
+/*=========================================================
+    ACHIEVEMENT RARITY
+=========================================================*/
+
+.achievement-card.unlocked:hover {
+    box-shadow: 0 20px 45px rgba(0,0,0,.40), 0 0 30px rgba(63,185,80,.20);
+}
+
+.achievement-card.locked:hover {
+    opacity: 1;
+    filter: grayscale(.15);
+}
+
+/*=========================================================
+    COMMON
+=========================================================*/
+
+.achievement-card.common {
+    border-color: #4B5563;
+}
+
+/*=========================================================
+    RARE
+=========================================================*/
+
+.achievement-card.rare {
+    border-color: #58A6FF;
+    box-shadow: 0 0 18px rgba(88,166,255,.20);
+}
+
+    .achievement-card.rare:hover {
+        box-shadow: 0 0 35px rgba(88,166,255,.45);
+    }
+
+/*=========================================================
+    EPIC
+=========================================================*/
+
+.achievement-card.epic {
+    border-color: #A371F7;
+    box-shadow: 0 0 20px rgba(163,113,247,.25);
+}
+
+    .achievement-card.epic:hover {
+        box-shadow: 0 0 40px rgba(163,113,247,.55);
+    }
+
+/*=========================================================
+    LEGENDARY
+=========================================================*/
+
+.achievement-card.legendary {
+    border-color: #FFD33D;
+    box-shadow: 0 0 25px rgba(255,211,61,.35);
+}
+
+    .achievement-card.legendary:hover {
+        box-shadow: 0 0 55px rgba(255,211,61,.70);
+    }
+
+/*=========================================================
+    ICON ANIMATION
+=========================================================*/
+
+.achievement-card:hover
+.achievement-icon-large {
+    transform: scale(1.08) rotate(6deg);
+    transition: .35s;
+}
+
+/*=========================================================
+    ICON GLOW
+=========================================================*/
+
+.achievement-icon-large {
+    position: relative;
+    overflow: hidden;
+}
+
+    .achievement-icon-large::after {
+        content: "";
+        position: absolute;
+        inset: -35%;
+        background: radial-gradient( rgba(255,255,255,.35), transparent 65%);
+        opacity: 0;
+        transition: .35s;
+    }
+
+.achievement-card:hover
+.achievement-icon-large::after {
+    opacity: 1;
+}
+
+/*=========================================================
+    BADGES
+=========================================================*/
+
+.achievement-body .badge {
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+
+/*=========================================================
+    ACHIEVEMENT PAGE ANIMATIONS
+=========================================================*/
+
+@keyframes achievementFloat {
+
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.achievement-card.unlocked .achievement-icon-large {
+    animation: achievementFloat 4s ease-in-out infinite;
+}
+
+/*=========================================================
+    PROGRESS CARD
+=========================================================*/
+
+.player-card {
+    border: 1px solid var(--border);
+    background: linear-gradient( 180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+    backdrop-filter: blur(18px);
+}
+
+/*=========================================================
+    PAGE HEADER
+=========================================================*/
+
+.container-fluid h2 {
+    font-weight: 800;
+    letter-spacing: .4px;
+}
+
+.container-fluid p {
+    color: var(--muted);
+}
+
+/*=========================================================
+    ACHIEVEMENT GRID
+=========================================================*/
+
+.achievement-card {
+    position: relative;
+    overflow: hidden;
+}
+
+    .achievement-card::before {
+        content: "";
+        position: absolute;
+        left: -120%;
+        top: 0;
+        width: 70%;
+        height: 100%;
+        background: linear-gradient( 90deg, transparent, rgba(255,255,255,.08), transparent);
+        transition: .7s;
+    }
+
+    .achievement-card:hover::before {
+        left: 130%;
+    }
+
+    /*=========================================================
+    LOCKED ACHIEVEMENTS
+=========================================================*/
+
+    .achievement-card.locked
+    .achievement-icon-large {
+        background: linear-gradient( 135deg, #555, #333);
+        opacity: .75;
+    }
+
+    .achievement-card.locked {
+        cursor: not-allowed;
+    }
+
+/*=========================================================
+    RESPONSIVE
+=========================================================*/
+
+@media (max-width:992px) {
+
+    .achievement-header {
+        flex-direction: column;
+        gap: 18px;
+        text-align: center;
+    }
+
+    .achievement-rewards {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .stats-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .achievement-mini-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .achievement-body p {
+        min-height: auto;
+    }
+}
+
+@media (max-width:768px) {
+
+    .achievement-icon-large {
+        width: 70px;
+        height: 70px;
+        font-size: 32px;
+    }
+
+    .stats-content h2 {
+        font-size: 1.7rem;
+    }
+
+    .achievement-body {
+        padding: 20px;
+    }
+}
+/*=========================================================
+    DEVQUEST PREMIUM ACHIEVEMENT EFFECTS
+=========================================================*/
+
+.achievement-card {
+    isolation: isolate;
+}
+
+    .achievement-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 22px;
+        pointer-events: none;
+        opacity: 0;
+        transition: .35s;
+    }
+
+    /*=========================================================
+    LEGENDARY
+=========================================================*/
+
+    .achievement-card.legendary::after {
+        box-shadow: inset 0 0 35px rgba(255,211,61,.18);
+        opacity: 1;
+    }
+
+    .achievement-card.legendary:hover {
+        transform: translateY(-10px) scale(1.02);
+    }
+
+    /*=========================================================
+    EPIC
+=========================================================*/
+
+    .achievement-card.epic::after {
+        box-shadow: inset 0 0 30px rgba(163,113,247,.15);
+        opacity: 1;
+    }
+
+    /*=========================================================
+    RARE
+=========================================================*/
+
+    .achievement-card.rare::after {
+        box-shadow: inset 0 0 25px rgba(88,166,255,.15);
+        opacity: 1;
+    }
+
+    /*=========================================================
+    COMMON
+=========================================================*/
+
+    .achievement-card.common:hover {
+        border-color: var(--primary);
+    }
+
+/*=========================================================
+    UNLOCKED BADGE
+=========================================================*/
+
+.achievement-status .bg-success {
+    box-shadow: 0 0 12px rgba(63,185,80,.35);
+}
+
+/*=========================================================
+    LOCKED BADGE
+=========================================================*/
+
+.achievement-status .bg-secondary {
+    opacity: .85;
+}
+
+/*=========================================================
+    HOVER EFFECTS
+=========================================================*/
+
+.achievement-body h4 {
+    transition: .30s;
+}
+
+.achievement-card:hover
+.achievement-body h4 {
+    color: var(--primary);
+}
+
+.achievement-rewards strong {
+    transition: .30s;
+}
+
+.achievement-card:hover
+.achievement-rewards strong {
+    color: var(--warning);
+}
+
+/*=========================================================
+    PAGE TITLE
+=========================================================*/
+
+.container-fluid h2 {
+    background: linear-gradient( 90deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/*=========================================================
+    SCROLL ANIMATION
+=========================================================*/
+
+.achievement-card {
+    animation: fadeAchievement .45s ease;
+}
+
+@keyframes fadeAchievement {
+
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

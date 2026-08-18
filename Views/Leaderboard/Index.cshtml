@@ -1,0 +1,391 @@
+﻿@model List<DevQuest.Models.LeaderboardEntry>
+
+@{
+    ViewData["Title"] = "Leaderboard";
+
+    int playerRank =
+        ViewBag.PlayerRank ?? 0;
+
+    var currentPlayer =
+        ViewBag.CurrentPlayer
+        as DevQuest.Models.LeaderboardEntry;
+}
+
+<div class="container-fluid">
+
+    <!-- ============================================ -->
+    <!-- PAGE HEADER -->
+    <!-- ============================================ -->
+
+    <div class="d-flex
+        justify-content-between
+        align-items-center
+        mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+
+                🏆 Leaderboard
+
+            </h2>
+
+            <p class="text-muted mb-0">
+
+                Top developers in DevQuest
+
+            </p>
+
+        </div>
+
+        <div class="text-end">
+
+            <h6 class="text-muted">
+
+                Your Rank
+
+            </h6>
+
+            <h2 class="text-primary">
+
+                #@playerRank
+
+            </h2>
+
+        </div>
+
+    </div>
+
+    <!-- ============================================ -->
+    <!-- CURRENT PLAYER -->
+    <!-- ============================================ -->
+    @if (currentPlayer != null)
+    {
+        <div class="card player-card mb-4">
+
+            <div class="card-body">
+
+                <div class="row align-items-center">
+
+                    <div class="col-auto">
+
+                        <img src="~/images/default-avatar.png"
+                             width="70"
+                             class="mb-3"
+                             alt="DevQuest Logo" />
+
+                    </div>
+
+                    <div class="col">
+
+                        <h4 class="mb-1">
+
+                            @currentPlayer.Name
+
+                        </h4>
+
+                        <div class="text-muted">
+
+                            @currentPlayer.Username
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-auto text-end">
+
+                        <h3 class="mb-1">
+
+                            Level @currentPlayer.Level
+
+                        </h3>
+
+                        <span class="badge bg-primary">
+
+                            @currentPlayer.RankTitle
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+    <!-- ============================================ -->
+    <!-- TOP 3 -->
+    <!-- ============================================ -->
+
+    <div class="row mb-4">
+        @for (int i = 0;
+    i < Math.Min(3, Model.Count);
+    i++)
+        {
+            var player = Model[i];
+
+            string badgeClass =
+                i == 0
+                    ? "bg-warning"
+
+                    : i == 1
+                        ? "bg-secondary"
+
+                        : "bg-dark";
+
+            string medal =
+                i == 0
+                    ? "🥇"
+
+                    : i == 1
+                        ? "🥈"
+
+                        : "🥉";
+
+            <div class="col-lg-4 mb-3">
+
+                <div class="card leaderboard-top-card h-100">
+
+                    <div class="card-body text-center">
+
+                        <div class="display-4 mb-3">
+
+                            @medal
+
+                        </div>
+
+                        <img src="~/images/default-avatar.png"
+                             width="70"
+                             class="mb-3"
+                             alt="DevQuest Logo" />
+
+                        <h4>
+
+                            @player.Name
+
+                        </h4>
+
+                        <div class="text-muted mb-3">
+
+                            @player.Username
+
+                        </div>
+
+                        <span class="badge @badgeClass mb-3">
+
+                            @player.RankTitle
+
+                        </span>
+
+                        <div class="row text-center">
+
+                            <div class="col">
+
+                                <small class="text-muted">
+
+                                    Level
+
+                                </small>
+
+                                <h5>
+
+                                    @player.Level
+
+                                </h5>
+
+                            </div>
+
+                            <div class="col">
+
+                                <small class="text-muted">
+
+                                    XP
+
+                                </small>
+
+                                <h5>
+
+                                    @player.XP
+
+                                </h5>
+
+                            </div>
+
+                            <div class="col">
+
+                                <small class="text-muted">
+
+                                    Score
+
+                                </small>
+
+                                <h5>
+
+                                    @player.Score
+
+                                </h5>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    <!-- ============================================ -->
+    <!-- LEADERBOARD TABLE -->
+    <!-- ============================================ -->
+
+    <div class="card leaderboard-card">
+
+        <div class="card-header">
+
+            <h4 class="mb-0">
+
+                Full Rankings
+
+            </h4>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-hover align-middle mb-0">
+
+                <thead>
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>Player</th>
+
+                        <th>Level</th>
+
+                        <th>XP</th>
+
+                        <th>Coins</th>
+
+                        <th>Challenges</th>
+
+                        <th>Streak</th>
+
+                        <th>Score</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+                    @foreach (var player in Model)
+                    {
+                        bool isCurrentPlayer =
+                            currentPlayer != null &&
+                            player.DeveloperId ==
+                            currentPlayer.DeveloperId;
+
+                        <tr class="@(isCurrentPlayer ? "table-primary" : "")">
+
+                            <td>
+
+                                <strong>
+
+                                    #@player.Position
+
+                                </strong>
+
+                            </td>
+
+                            <td>
+
+                                <div class="d-flex align-items-center">
+
+                                    <img src="@player.AvatarUrl"
+                                         class="rounded-circle me-3"
+                                         width="45"
+                                         height="45" />
+
+                                    <div>
+
+                                        <div class="fw-bold">
+
+                                            @player.Name
+
+                                        </div>
+
+                                        <small class="text-muted">
+
+                                            @player.Username
+
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-info">
+
+                                    @player.Level
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                @player.XP
+
+                            </td>
+
+                            <td>
+
+                                🪙 @player.Coins
+
+                            </td>
+
+                            <td>
+
+                                @player.CompletedChallenges
+
+                            </td>
+
+                            <td>
+
+                                🔥 @player.Streak
+
+                            </td>
+
+                            <td>
+
+                                <strong>
+
+                                    @player.Score
+
+                                </strong>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

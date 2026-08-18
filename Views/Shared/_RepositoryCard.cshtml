@@ -1,0 +1,222 @@
+﻿@model DevQuest.Models.GitHubRepository
+
+<div class="card shadow-sm border-0 h-100 repository-card">
+
+    <div class="card-body">
+
+        <div class="d-flex justify-content-between align-items-start">
+
+            <div>
+
+                <h5 class="fw-bold mb-1">
+
+                    @Model.RepositoryName
+
+                </h5>
+
+                <small class="text-muted">
+
+                    @Model.FullName
+
+                </small>
+
+            </div>
+
+            @if (Model.IsPrivate)
+            {
+                <span class="badge bg-warning text-dark">
+
+                    Private
+
+                </span>
+            }
+            else
+            {
+                <span class="badge bg-success">
+
+                    Public
+
+                </span>
+            }
+
+        </div>
+
+        <hr />
+
+        <p class="text-muted small mb-3">
+
+            @(string.IsNullOrWhiteSpace(Model.Description)
+                ? "No description available."
+                : Model.Description)
+
+        </p>
+
+        <div class="row text-center mb-3">
+
+            <div class="col">
+
+                <div class="fw-bold text-warning">
+
+                    ⭐ @Model.Stars
+
+                </div>
+
+                <small class="text-muted">
+
+                    Stars
+
+                </small>
+
+            </div>
+
+            <div class="col">
+
+                <div class="fw-bold text-info">
+
+                    🍴 @Model.Forks
+
+                </div>
+
+                <small class="text-muted">
+
+                    Forks
+
+                </small>
+
+            </div>
+
+            <div class="col">
+
+                <div class="fw-bold text-danger">
+
+                    @Model.OpenIssues
+
+                </div>
+
+                <small class="text-muted">
+
+                    Issues
+
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="row mb-3">
+
+            <div class="col-6">
+
+                <strong>Language</strong>
+
+                <div>
+
+                    @(string.IsNullOrWhiteSpace(Model.Language)
+                        ? "-"
+                        : Model.Language)
+
+                </div>
+
+            </div>
+
+            <div class="col-6">
+
+                <strong>Branch</strong>
+
+                <div>
+
+                    @Model.DefaultBranch
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="row mb-3">
+
+            <div class="col-6">
+
+                <strong>Size</strong>
+
+                <div>
+
+                    @Model.Size KB
+
+                </div>
+
+            </div>
+
+            <div class="col-6">
+
+                <strong>Commits</strong>
+
+                <div>
+
+                    @Model.TotalCommits
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="mb-3">
+
+            <strong>Last Sync</strong>
+
+            <div class="text-muted">
+
+                @Model.LastSyncAt.ToString("dd MMM yyyy HH:mm")
+
+            </div>
+
+        </div>
+
+        <div class="d-grid gap-2">
+
+            <a href="@Model.HtmlUrl"
+               target="_blank"
+               class="btn btn-outline-dark">
+
+                <i class="bi bi-github me-2"></i>
+
+                Open Repository
+
+            </a>
+
+            @if (Model.IsSelected)
+            {
+                <span class="btn btn-success disabled">
+
+                    ✓ Selected for Sync
+
+                </span>
+            }
+            else
+            {
+                <span class="btn btn-secondary disabled">
+
+                    Not Selected
+
+                </span>
+            }
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+    .repository-card {
+        transition: .25s;
+    }
+
+        .repository-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 .75rem 1.5rem rgba(0,0,0,.2) !important;
+        }
+
+</style>

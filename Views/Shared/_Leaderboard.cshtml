@@ -1,0 +1,138 @@
+﻿@model DevQuest.ViewModels.DashboardViewModel
+
+<div class="dashboard-widget">
+
+    <!--=========================================
+        HEADER
+    =========================================-->
+
+    <div class="widget-header">
+
+        <div>
+
+            <div class="widget-title">
+
+                <i class="bi bi-trophy-fill text-warning"></i>
+
+                <h3>Leaderboard</h3>
+
+            </div>
+
+            <div class="widget-subtitle">
+
+                Top Developers This Week
+
+            </div>
+
+        </div>
+
+        <div class="widget-counter">
+
+            <strong>@Model.Leaderboard.Count</strong>
+
+            <span>Players</span>
+
+        </div>
+
+    </div>
+
+    <div class="widget-divider"></div>
+
+    <!--=========================================
+        BODY
+    =========================================-->
+    @if (Model.Leaderboard.Any())
+    {
+        int position = 1;
+
+        foreach (var dev in Model.Leaderboard.Take(5))
+        {
+            <div class="widget-item">
+
+                <div class="widget-left">
+
+                    <div class="widget-icon">
+
+                        @switch (position)
+                        {
+                            case 1:
+                                <span>🥇</span>
+                                break;
+
+                            case 2:
+                                <span>🥈</span>
+                                break;
+
+                            case 3:
+                                <span>🥉</span>
+                                break;
+
+                            default:
+                                <span>#@position</span>
+                                break;
+                        }
+
+                    </div>
+
+                    <img src="~/images/default-avatar.png"
+                         asp-append-version="true"
+                         alt="@Model.Developer"
+                         class="player-avatar" />
+
+                    <div class="widget-info">
+
+                        <strong>@dev.Name</strong>
+
+                        <span>
+
+                            Level @dev.Level • @dev.RankTitle
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="widget-tag">
+
+                    @dev.XP XP
+
+                </div>
+
+            </div>
+
+            position++;
+        }
+    }
+    else
+    {
+        <div class="widget-empty">
+
+            <i class="bi bi-trophy-fill"></i>
+
+            <h4>No Rankings Yet</h4>
+
+            <p>
+
+                Developers will appear here once they start earning XP.
+
+            </p>
+
+        </div>
+    }
+
+    <div class="widget-footer">
+
+        <a asp-controller="Leaderboard"
+           asp-action="Index"
+           class="btn btn-outline-primary w-100">
+
+            <i class="bi bi-bar-chart-fill"></i>
+
+            View Full Leaderboard
+
+        </a>
+
+    </div>
+
+</div>
